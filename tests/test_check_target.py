@@ -48,6 +48,13 @@ class CheckTargetTest(unittest.TestCase):
     def test_the_disc_target_with_its_second_build_is_clean(self):
         self.assertEqual(self.run_check(disc_target()), [])
 
+    def test_a_further_build_is_checked_like_the_others(self):
+        target = disc_target()
+        target["eu"] = program(1000, 900)
+        self.assertEqual(self.run_check(target), [])
+        target["eu"]["ppu_elf"]["sha256"] = "short"
+        self.assertEqual(len(self.run_check(target)), 1)
+
     def test_the_build_must_be_named(self):
         target = disc_target()
         target["build"] = "cartridge"
