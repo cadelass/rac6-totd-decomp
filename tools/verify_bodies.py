@@ -31,9 +31,18 @@ Linux program: elsewhere, `--docker` names an image that can run it, and
 the directory is mounted in it at /usr/local/cell.  A file is compiled
 with the compiler its header's `Compiler` line names: GCC 4.1.1, at
 `--cell`, or GCC 4.0.2, at `--cell-402` (docs/COMPILER.md, the second
-compiler).  The environment variables RAC6_CELL, RAC6_CELL_402,
-RAC6_DOCKER_IMAGE, RAC6_DISC_ELF and RAC6_PACKAGE_ELF stand for the
-options; the executables default to the places the proof
+compiler).
+
+With `--eu ELF`, the run is of the European build (BCES00052) instead: the
+disc's claims, each address replaced by the one config/disc-to-eu.tsv gives
+for that build.  A claim with an address the table does not place is not
+run.  Each file is compiled with RAC6_EU defined.  Nothing of a header
+changes, and a run without the option is the same as before.
+
+The environment variables RAC6_CELL, RAC6_CELL_402, RAC6_DOCKER_IMAGE,
+RAC6_DISC_ELF, RAC6_PACKAGE_ELF and RAC6_EU_ELF stand for the options (the
+last one gives `--eu` its path and does not select the European run by
+itself); the executables default to the places the proof
 commands of the headers name, under the repository's work/.
 
 With `--keep DIR`, the linked candidates are kept as DIR/<file>.disc.elf
@@ -53,7 +62,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -63,14 +72,20 @@ from ppu_modules import descriptor  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src", "text")
+# defined for a run of the European build, where a source differs there
+EU_DEFINE = "-DRAC6_EU"
 TABLE = os.path.join(ROOT, "config", "package-to-disc.tsv")
 CATALOGUES = {
     "disc": os.path.join(ROOT, "config", "functions.tsv"),
     "package": os.path.join(ROOT, "config", "functions-npua80965.tsv"),
 }
+# the European build: its catalogue, and the disc's addresses placed in it
+EU_CATALOGUE = os.path.join(ROOT, "config", "functions-bces00052.tsv")
+EU_PLACEMENTS = os.path.join(ROOT, "config", "disc-to-eu.tsv")
 DEFAULT_ELF = {
     "disc": os.path.join("work", "disc", "EBOOT.elf"),
     "package": os.path.join("work", "eboot", "EBOOT.elf"),
+    "eu": os.path.join("work", "eu", "EBOOT.elf"),
 }
 BUILDS = ("disc", "package")
 
@@ -338,6 +353,63 @@ def read_claims(src: str, names: list[str] | None = None) -> tuple[list[Claim], 
             except ClaimError as exc:
                 problems.append("%s: %s" % (name, exc))
     return claims, problems
+
+
+# ---------------------------------------------------------------- another build
+def placed_addresses(claim: Claim) -> set[int]:
+    """Every disc address a claim places something at."""
+    out = {claim.disc}
+    out.update(disc for disc, _package in claim.callees.values())
+    for code, desc in claim.descriptors.values():
+        out.update((code, desc))
+    for by_build in (claim.toc, claim.slot, claim.strings, claim.file_toc):
+        if "disc" in by_build:
+            out.add(by_build["disc"])
+    out.update(claim.slots.get("disc", ()))
+    if claim.bss:
+        out.add(claim.bss[1])
+    return out
+
+
+def relocate_claim(claim: Claim, move) -> Claim:
+    """The disc's claim of `claim` with each address `move`d: the claim of
+    the European build, held in the disc's fields, with no package."""
+    def disc_only(by_build: dict) -> dict:
+        return {"disc": move(by_build["disc"])} if "disc" in by_build else {}
+
+    bss = claim.bss and (claim.bss[0], move(claim.bss[1]), claim.bss[2])
+    return replace(
+        claim, disc=move(claim.disc), package=None,
+        flags=claim.flags + [EU_DEFINE],
+        callees={a: (move(d), None) for a, (d, _package) in claim.callees.items()},
+        descriptors={a: (move(c), move(d)) for a, (c, d) in claim.descriptors.items()},
+        toc=disc_only(claim.toc), slot=disc_only(claim.slot),
+        strings=disc_only(claim.strings), file_toc=disc_only(claim.file_toc),
+        # the entries apart are probed from the first slot: keep them in order
+        slots={"disc": sorted(move(s) for s in claim.slots["disc"])} if claim.slots else {},
+        bss=bss)
+
+
+def read_placements(path: str) -> dict[int, int]:
+    """disc address -> the address in the other build."""
+    out: dict[int, int] = {}
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            if not line.startswith("0x"):
+                continue
+            disc, other = (int(x, 16) for x in line.rstrip("\n").split("\t")[:2])
+            if out.setdefault(disc, other) != other:
+                raise ClaimError("%s places 0x%X twice" % (os.path.basename(path), disc))
+    return out
+
+
+def place_claims(claims: list[Claim], places: dict[int, int]) -> tuple[list[Claim], list[Claim]]:
+    """(the claims the table places, moved; the claims of the files it does
+    not).  A file is compiled whole, so it is run only when every address of
+    every claim of it is placed."""
+    missing = {c.file for c in claims if not placed_addresses(c) <= places.keys()}
+    return ([relocate_claim(c, places.__getitem__) for c in claims if c.file not in missing],
+            [c for c in claims if c.file in missing])
 
 
 # ---------------------------------------------------------------- the link step
@@ -1072,6 +1144,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="the disc's rebuilt PPU ELF (or RAC6_DISC_ELF)")
     parser.add_argument("--package", default=os.environ.get("RAC6_PACKAGE_ELF", DEFAULT_ELF["package"]),
                         help="the package's rebuilt PPU ELF (or RAC6_PACKAGE_ELF)")
+    parser.add_argument("--eu", nargs="?", const=os.environ.get("RAC6_EU_ELF", DEFAULT_ELF["eu"]),
+                        help="run the European build's rebuilt PPU ELF instead (or RAC6_EU_ELF)")
     parser.add_argument("--disc-only", action="store_true",
                         help="run the disc alone, without the package's executable")
     parser.add_argument("--jobs", type=int, default=4, help="files run at once")
@@ -1107,13 +1181,27 @@ def main(argv: list[str] | None = None) -> int:
     whole = not args.files and os.path.abspath(args.src) == os.path.abspath(SRC)
     problems += check_table(claims, read_table(TABLE), complete=whole)
 
+    # The European build takes the disc's place: its claims are moved there.
+    unplaced: list[Claim] = []
+    catalogues = dict(CATALOGUES)
+    build_name = "disc"
+    if args.eu:
+        try:
+            claims, unplaced = place_claims(claims, read_placements(EU_PLACEMENTS))
+        except (OSError, ClaimError) as exc:
+            print("error: %s" % exc, file=sys.stderr)
+            return 2
+        catalogues["disc"] = EU_CATALOGUE
+        build_name = "eu"
+
     # A disc-only selection has no package placements to link or compare.
-    elf_paths = {"disc": args.disc}
+    elf_paths = {"disc": args.eu or args.disc}
     if not args.disc_only and any(c.package is not None for c in claims):
         elf_paths["package"] = args.package
     for build, path in elf_paths.items():
         if not os.path.isfile(path):
-            print("error: the %s's executable is not at %s" % (build, path), file=sys.stderr)
+            print("error: the %s's executable is not at %s"
+                  % (build_name if build == "disc" else build, path), file=sys.stderr)
             return 2
     if args.keep:
         os.makedirs(args.keep, exist_ok=True)
@@ -1123,7 +1211,7 @@ def main(argv: list[str] | None = None) -> int:
         for build, path in elf_paths.items():
             with open(path, "rb") as handle:
                 elf = PpuElf(handle.read(), path)
-            stubs[build] = stub_set(elf, first_catalogue_address(CATALOGUES[build]))
+            stubs[build] = stub_set(elf, first_catalogue_address(catalogues[build]))
     except (OSError, ElfError) as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
@@ -1138,18 +1226,19 @@ def main(argv: list[str] | None = None) -> int:
             files.setdefault(claim.file, []).append(claim)
         for row in (r for rows in pool.map(gate, files.values()) for r in rows):
             results.append(row)
-            print("%-24s disc 0x%06X %-6s package %-9s %s" % (
+            print("%-24s %s 0x%06X %-6s package %-9s %s" % (
                 row["file"] if row["symbol"] is None else "%s %s" % (row["file"], row["symbol"]),
-                row["disc"], status(row["disc_result"]),
+                build_name, row["disc"], status(row["disc_result"]),
                 "0x%06X" % row["package"] if row["package"] is not None else "-",
                 status(row["package_result"])), flush=True)
             for build in BUILDS:
                 if status(row[build + "_result"]) == "FAIL":
-                    print("    %s: %s" % (build, row[build + "_result"]), flush=True)
+                    print("    %s: %s" % (build_name if build == "disc" else build,
+                                          row[build + "_result"]), flush=True)
 
     if args.tsv:
         with open(args.tsv, "w", encoding="utf-8", newline="\n") as out:
-            out.write("file\tdisc\tdisc_result\tpackage\tpackage_result\n")
+            out.write("file\t%s\t%s_result\tpackage\tpackage_result\n" % (build_name, build_name))
             for row in results:
                 out.write("%s\t0x%X\t%s\t%s\t%s\n" % (
                     row["file"], row["disc"], row["disc_result"],
@@ -1158,10 +1247,16 @@ def main(argv: list[str] | None = None) -> int:
     disc_ok = sum(1 for r in results if r["disc_result"].startswith("match:"))
     package_claims = [r for r in results if r["package"] is not None and "package" in elf_paths]
     package_ok = sum(1 for r in package_claims if r["package_result"].startswith("match:"))
+    for name in sorted({c.file for c in unplaced}):
+        print("eu: not placed: %s" % name)
     for problem in problems:
         print("claim: %s" % problem)
-    print("\ndisc: %d/%d match   package: %d/%d claimed match   claims: %d problem(s)"
-          % (disc_ok, len(results), package_ok, len(package_claims), len(problems)))
+    if args.eu:
+        print("\neu: %d/%d match, %d not placed   claims: %d problem(s)"
+              % (disc_ok, len(results) + len(unplaced), len(unplaced), len(problems)))
+    else:
+        print("\ndisc: %d/%d match   package: %d/%d claimed match   claims: %d problem(s)"
+              % (disc_ok, len(results), package_ok, len(package_claims), len(problems)))
     ok = disc_ok == len(results) and package_ok == len(package_claims) and not problems
     return 0 if ok else 1
 

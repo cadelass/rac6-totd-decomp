@@ -59,6 +59,9 @@ def check(path: str = TARGET) -> list[str]:
         if executable.get("content_id") and executable["content_id"] != target.get("content_id"):
             fail(problems, "the executable's content id differs from the target's")
 
+    if "eu" in target:
+        check_build(problems, "the European build", target["eu"])
+
     return problems
 
 

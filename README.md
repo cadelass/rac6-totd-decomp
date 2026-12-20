@@ -116,6 +116,7 @@ series, and the first two are the reason this repository exists:
 | [docs/CROSS-GAME.md](docs/CROSS-GAME.md) | the same engine in *A Crack in Time*, and what the two builds teach |
 | [docs/DISC.md](docs/DISC.md) | the retail disc: its layout, its encryption, and the key it waits for |
 | [docs/TARGET.md](docs/TARGET.md) | the target: why it is the disc, and how the package's work carries over |
+| [docs/EUROPE.md](docs/EUROPE.md) | the European build: its placements, and how to run the bodies on it |
 | [docs/STATE.md](docs/STATE.md) | the anchor: where the project stands, and what to do next |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | the ordered work, and what each step needs |
 

@@ -52,6 +52,12 @@
  * * The name.  `sub_3B5BD0` is an alias: it says the place on the disc,
  *   the target, where it was found.
  *
+ * The European build
+ * ------------------
+ * BCES00052 tests the byte at `0x52E6`.  `RAC6_EU`, which the tools define
+ * for a run of that build, selects it (docs/EUROPE.md).  It earns no C
+ * credit: the disc is the target.
+ *
  * Reopening condition
  * -------------------
  * The source is a match; it is promoted.  If the build's compiler or its
@@ -59,9 +65,15 @@
  * is counted.
  */
 
+#ifdef RAC6_EU
+#define FLAG_OFFSET 0x52E6
+#else
+#define FLAG_OFFSET 0x5386
+#endif
+
 int sub_3B5BD0(char *p0)
 {
-    if (*(const unsigned char *)(p0 + 0x5386) != 0) {
+    if (*(const unsigned char *)(p0 + FLAG_OFFSET) != 0) {
         return 1;
     } else {
         return 0;
