@@ -1,6 +1,6 @@
 # European build sources (`BCES00052`)
 
-**72 byte-exact functions** (**17,700 bytes**, 46 source files plus `parts.h`) verified against the European retail disc **`BCES00052` v01.00** only.
+**153 byte-exact functions** (**34,924 bytes**, 124 source files plus 4 local headers: `actor.h`, `parts.h`, `records.h`, `state.h`) verified against the European retail disc **`BCES00052` v01.00** only.
 
 Per [docs/EUROPE.md](../../docs/EUROPE.md), these bodies earn no C credit toward the USA retail disc target (`BCUS98127`) and stay separate from `src/text/` until each function is paired and verified on `BCUS98127`.
 
@@ -15,17 +15,100 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 
 * Every address in `src/eu/text/` is a European (`BCES00052`) address.
 * Headers write `(disc)` because `tools/verify_bodies.py --disc work/eu/EBOOT.elf --disc-only` compares the `disc` field against the provided EU ELF.
+* Where the retail binary holds a compiler-emitted `.p2align 3` trailing `nop` immediately before the next function's aligned entry, the verified extent includes that four-byte word (per `AGENTS.md` Rule 2).
 
 ## Review caveats before US promotion
 
-* Single-file sources that call same-unit routines use `__attribute__((visibility("hidden")))` as a provisional stand-in until caller and callee are placed in shared translation units.
+* Single-file sources that call same-unit routines use `__attribute__((visibility("hidden")))` (and `pure` for read-only lookup helpers, or `long long` return type on `sub_1A210` in `sub_1A2A0.c`) as provisional stand-ins until caller and callee are placed in shared translation units.
 * `config_collectors.c` and `sub_B9A68.c` refer to the retail source path (`lua_config_methods_file` at `0x10019668`) and name-pool offset (`g_100062E0 + 0x308`) as external globals rather than embedding a drive-letter path literal.
-* Provisional structural hypotheses to confirm before US promotion: the `Owner` base class in `sub_BFE40.cpp`, the `bool ready` guard local in `sub_BF200.cpp`, and `sub_B9C20` co-located with the static-initialization routines in `unit_B9B90.cpp`.
+* `sub_14628.c` uses `__builtin_expect` as a stand-in for an unconfirmed branch-prediction hint on the flag test.
+* Provisional structural hypotheses to confirm before US promotion: the `Owner` base class in `sub_BFE40.cpp`, the `bool ready` guard local in `sub_BF200.cpp`, `sub_B9C20` co-located with the static-initialization routines in `unit_B9B90.cpp`, and the shared local headers (`actor.h`, `parts.h`, `records.h`, `state.h`).
 
 ## Functions
 
 | Address | Extent | Bytes | Symbol / Name | File |
 |---|---|---:|---|---|
+| `0x000143D0` | `0x000143D0 .. 0x00014424` | 84 | `sub_143D0` | [sub_143D0.c](text/sub_143D0.c) |
+| `0x00014428` | `0x00014428 .. 0x00014454` | 44 | `sub_14428` | [sub_14428.c](text/sub_14428.c) |
+| `0x00014458` | `0x00014458 .. 0x00014494` | 60 | `sub_14458` | [sub_14458.c](text/sub_14458.c) |
+| `0x00014628` | `0x00014628 .. 0x000146C8` | 160 | `sub_14628` | [sub_14628.c](text/sub_14628.c) |
+| `0x00014768` | `0x00014768 .. 0x00014790` | 40 | `sub_14768` | [sub_14768.c](text/sub_14768.c) |
+| `0x00014798` | `0x00014798 .. 0x00014868` | 208 | `sub_14798` | [sub_14798.c](text/sub_14798.c) |
+| `0x00014898` | `0x00014898 .. 0x000148DC` | 68 | `sub_14898` | [sub_14898.c](text/sub_14898.c) |
+| `0x00014900` | `0x00014900 .. 0x000149A0` | 160 | `sub_14900` | [sub_14900.c](text/sub_14900.c) |
+| `0x00014D88` | `0x00014D88 .. 0x00014F28` | 416 | `sub_14D88` | [sub_14D88.c](text/sub_14D88.c) |
+| `0x00014F28` | `0x00014F28 .. 0x00014F9C` | 116 | `sub_14F28` | [sub_14F28.c](text/sub_14F28.c) |
+| `0x00014FA0` | `0x00014FA0 .. 0x00015074` | 212 | `sub_14FA0` | [sub_14FA0.c](text/sub_14FA0.c) |
+| `0x00015078` | `0x00015078 .. 0x000151C0` | 328 | `sub_15078` | [sub_15078.c](text/sub_15078.c) |
+| `0x000151C0` | `0x000151C0 .. 0x000153F4` | 564 | `_ZN5Actor12method_151C0Ev` | [sub_151C0.cpp](text/sub_151C0.cpp) |
+| `0x00015610` | `0x00015610 .. 0x00015728` | 280 | `sub_15610` | [sub_15610.c](text/sub_15610.c) |
+| `0x00015870` | `0x00015870 .. 0x0001588C` | 28 | `sub_15870` | [sub_15870.c](text/sub_15870.c) |
+| `0x00015A28` | `0x00015A28 .. 0x00015B08` | 224 | `sub_15A28` | [sub_15A28.c](text/sub_15A28.c) |
+| `0x00015EE8` | `0x00015EE8 .. 0x00015EF4` | 12 | `sub_15EE8` | [sub_15EE8.c](text/sub_15EE8.c) |
+| `0x00015EF8` | `0x00015EF8 .. 0x00015F28` | 48 | `sub_15EF8` | [sub_15EF8.c](text/sub_15EF8.c) |
+| `0x00015F28` | `0x00015F28 .. 0x00015F64` | 60 | `sub_15F28` | [sub_15F28.c](text/sub_15F28.c) |
+| `0x00016128` | `0x00016128 .. 0x00016184` | 92 | `sub_16128` | [sub_16128.c](text/sub_16128.c) |
+| `0x00016580` | `0x00016580 .. 0x00016634` | 180 | `sub_16580` | [sub_16580.c](text/sub_16580.c) |
+| `0x00016D30` | `0x00016D30 .. 0x00016D74` | 68 | `sub_16D30` | [sub_16D30.c](text/sub_16D30.c) |
+| `0x00016E38` | `0x00016E38 .. 0x00016FC0` | 392 | `sub_16E38` | [sub_16E38.c](text/sub_16E38.c) |
+| `0x00016FC0` | `0x00016FC0 .. 0x00017114` | 340 | `sub_16FC0` | [sub_16FC0.c](text/sub_16FC0.c) |
+| `0x000174A0` | `0x000174A0 .. 0x00017578` | 216 | `sub_174A0` | [sub_174A0.c](text/sub_174A0.c) |
+| `0x000176D8` | `0x000176D8 .. 0x000177DC` | 260 | `sub_176D8` | [sub_176D8.c](text/sub_176D8.c) |
+| `0x000178E0` | `0x000178E0 .. 0x0001796C` | 140 | `sub_178E0` | [sub_178E0.c](text/sub_178E0.c) |
+| `0x00017970` | `0x00017970 .. 0x0001797C` | 12 | `_ZN12class_841A30D1Ev` | [class_841A30.cpp](text/class_841A30.cpp) |
+| `0x00017980` | `0x00017980 .. 0x000179B4` | 52 | `_ZN12class_841A30D0Ev` | [class_841A30.cpp](text/class_841A30.cpp) |
+| `0x000179B8` | `0x000179B8 .. 0x00017A70` | 184 | `sub_179B8` | [sub_179B8.c](text/sub_179B8.c) |
+| `0x00017B70` | `0x00017B70 .. 0x00017C80` | 272 | `sub_17B70` | [sub_17B70.c](text/sub_17B70.c) |
+| `0x00017C80` | `0x00017C80 .. 0x00017D10` | 144 | `sub_17C80` | [sub_17C80.c](text/sub_17C80.c) |
+| `0x00017EB8` | `0x00017EB8 .. 0x00017FE8` | 304 | `sub_17EB8` | [sub_17EB8.c](text/sub_17EB8.c) |
+| `0x00018030` | `0x00018030 .. 0x00018110` | 224 | `sub_18030` | [sub_18030.c](text/sub_18030.c) |
+| `0x00018170` | `0x00018170 .. 0x00018380` | 528 | `sub_18170` | [sub_18170.c](text/sub_18170.c) |
+| `0x00018528` | `0x00018528 .. 0x00018664` | 316 | `sub_18528` | [sub_18528.c](text/sub_18528.c) |
+| `0x00018748` | `0x00018748 .. 0x00018848` | 256 | `sub_18748` | [unit_18748.c](text/unit_18748.c) |
+| `0x00018848` | `0x00018848 .. 0x000189A0` | 344 | `sub_18848` | [unit_18748.c](text/unit_18748.c) |
+| `0x000189E8` | `0x000189E8 .. 0x00018AB8` | 208 | `sub_189E8` | [sub_189E8.c](text/sub_189E8.c) |
+| `0x00018AB8` | `0x00018AB8 .. 0x00018B04` | 76 | `sub_18AB8` | [sub_18AB8.c](text/sub_18AB8.c) |
+| `0x00018BC0` | `0x00018BC0 .. 0x00018D38` | 376 | `sub_18BC0` | [sub_18BC0.c](text/sub_18BC0.c) |
+| `0x00018D38` | `0x00018D38 .. 0x00018E68` | 304 | `sub_18D38` | [sub_18D38.c](text/sub_18D38.c) |
+| `0x00018EB0` | `0x00018EB0 .. 0x00018F68` | 184 | `sub_18EB0` | [sub_18EB0.c](text/sub_18EB0.c) |
+| `0x00018F68` | `0x00018F68 .. 0x00019020` | 184 | `sub_18F68` | [sub_18F68.c](text/sub_18F68.c) |
+| `0x00019068` | `0x00019068 .. 0x00019208` | 416 | `sub_19068` | [sub_19068.c](text/sub_19068.c) |
+| `0x00019230` | `0x00019230 .. 0x0001928C` | 92 | `sub_19230` | [sub_19230.c](text/sub_19230.c) |
+| `0x00019290` | `0x00019290 .. 0x00019330` | 160 | `sub_19290` | [sub_19290.c](text/sub_19290.c) |
+| `0x00019EA8` | `0x00019EA8 .. 0x00019FA8` | 256 | `sub_19EA8` | [sub_19EA8.c](text/sub_19EA8.c) |
+| `0x00019FA8` | `0x00019FA8 .. 0x0001A0C0` | 280 | `sub_19FA8` | [sub_19FA8.c](text/sub_19FA8.c) |
+| `0x0001A128` | `0x0001A128 .. 0x0001A1B8` | 144 | `sub_1A128` | [sub_1A128.c](text/sub_1A128.c) |
+| `0x0001A2A0` | `0x0001A2A0 .. 0x0001A350` | 176 | `sub_1A2A0` | [sub_1A2A0.c](text/sub_1A2A0.c) |
+| `0x0001A350` | `0x0001A350 .. 0x0001A400` | 176 | `sub_1A350` | [sub_1A350.c](text/sub_1A350.c) |
+| `0x0001A4C8` | `0x0001A4C8 .. 0x0001A548` | 128 | `sub_1A4C8` | [sub_1A4C8.c](text/sub_1A4C8.c) |
+| `0x0001A548` | `0x0001A548 .. 0x0001A680` | 312 | `sub_1A548` | [sub_1A548.c](text/sub_1A548.c) |
+| `0x0001AB28` | `0x0001AB28 .. 0x0001ACF0` | 456 | `sub_1AB28` | [sub_1AB28.c](text/sub_1AB28.c) |
+| `0x0001B3F8` | `0x0001B3F8 .. 0x0001B550` | 344 | `sub_1B3F8` | [sub_1B3F8.c](text/sub_1B3F8.c) |
+| `0x0001B6E8` | `0x0001B6E8 .. 0x0001B764` | 124 | `sub_1B6E8` | [sub_1B6E8.c](text/sub_1B6E8.c) |
+| `0x0001C0B0` | `0x0001C0B0 .. 0x0001C0BC` | 12 | `_ZN12class_841CD0D1Ev` | [class_841CD0.cpp](text/class_841CD0.cpp) |
+| `0x0001C0C0` | `0x0001C0C0 .. 0x0001C0F4` | 52 | `_ZN12class_841CD0D0Ev` | [class_841CD0.cpp](text/class_841CD0.cpp) |
+| `0x0001C0F8` | `0x0001C0F8 .. 0x0001C188` | 144 | `sub_1C0F8` | [sub_1C0F8.c](text/sub_1C0F8.c) |
+| `0x0001C1F0` | `0x0001C1F0 .. 0x0001C2F0` | 256 | `sub_1C1F0` | [sub_1C1F0.c](text/sub_1C1F0.c) |
+| `0x0001C2F0` | `0x0001C2F0 .. 0x0001C510` | 544 | `sub_1C2F0` | [sub_1C2F0.c](text/sub_1C2F0.c) |
+| `0x0001D240` | `0x0001D240 .. 0x0001D400` | 448 | `sub_1D240` | [sub_1D240.c](text/sub_1D240.c) |
+| `0x0001DCC0` | `0x0001DCC0 .. 0x0001DD50` | 144 | `sub_1DCC0` | [sub_1DCC0.c](text/sub_1DCC0.c) |
+| `0x0001DED8` | `0x0001DED8 .. 0x0001DF24` | 76 | `sub_1DED8` | [sub_1DED8.c](text/sub_1DED8.c) |
+| `0x0001DF28` | `0x0001DF28 .. 0x0001E050` | 296 | `sub_1DF28` | [sub_1DF28.c](text/sub_1DF28.c) |
+| `0x0001E050` | `0x0001E050 .. 0x0001E0B8` | 104 | `sub_1E050` | [sub_1E050.c](text/sub_1E050.c) |
+| `0x0001E0B8` | `0x0001E0B8 .. 0x0001E258` | 416 | `sub_1E0B8` | [sub_1E0B8.cpp](text/sub_1E0B8.cpp) |
+| `0x0001E258` | `0x0001E258 .. 0x0001E3C0` | 360 | `sub_1E258` | [sub_1E258.c](text/sub_1E258.c) |
+| `0x0001EB38` | `0x0001EB38 .. 0x0001EC28` | 240 | `sub_1EB38` | [sub_1EB38.c](text/sub_1EB38.c) |
+| `0x0001EC88` | `0x0001EC88 .. 0x0001ED1C` | 148 | `sub_1EC88` | [sub_1EC88.c](text/sub_1EC88.c) |
+| `0x0001ED20` | `0x0001ED20 .. 0x0001EED8` | 440 | `sub_1ED20` | [sub_1ED20.c](text/sub_1ED20.c) |
+| `0x0001EED8` | `0x0001EED8 .. 0x0001EF7C` | 164 | `sub_1EED8` | [sub_1EED8.c](text/sub_1EED8.c) |
+| `0x0001F208` | `0x0001F208 .. 0x0001F20C` | 4 | `sub_1F208` | [sub_1F208.c](text/sub_1F208.c) |
+| `0x0001F210` | `0x0001F210 .. 0x0001F2B0` | 160 | `sub_1F210` | [sub_1F210.c](text/sub_1F210.c) |
+| `0x0001F2B0` | `0x0001F2B0 .. 0x0001F344` | 148 | `sub_1F2B0` | [sub_1F2B0.c](text/sub_1F2B0.c) |
+| `0x0001F390` | `0x0001F390 .. 0x0001F5D8` | 584 | `sub_1F390` | [sub_1F390.c](text/sub_1F390.c) |
+| `0x0001F600` | `0x0001F600 .. 0x0001F690` | 144 | `sub_1F600` | [sub_1F600.c](text/sub_1F600.c) |
+| `0x0001F9D8` | `0x0001F9D8 .. 0x0001FB18` | 320 | `sub_1F9D8` | [sub_1F9D8.c](text/sub_1F9D8.c) |
+| `0x0001FB18` | `0x0001FB18 .. 0x0001FB94` | 124 | `sub_1FB18` | [sub_1FB18.c](text/sub_1FB18.c) |
+| `0x0001FDF8` | `0x0001FDF8 .. 0x0001FE38` | 64 | `sub_1FDF8` | [sub_1FDF8.c](text/sub_1FDF8.c) |
 | `0x000B5AD8` | `0x000B5AD8 .. 0x000B5B38` | 96 | `tolua_collect_WeaponConfig` | [config_collectors.c](text/config_collectors.c) |
 | `0x000B5B38` | `0x000B5B38 .. 0x000B5B9C` | 100 | `tolua_collect_BossAsteroidCrusherConfig` | [config_collectors.c](text/config_collectors.c) |
 | `0x000B5BA0` | `0x000B5BA0 .. 0x000B5C04` | 100 | `tolua_collect_SpaceDestructibleConfig` | [config_collectors.c](text/config_collectors.c) |
