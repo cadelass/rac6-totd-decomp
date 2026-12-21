@@ -77,3 +77,6 @@ work/compiler/
 
 # The executables composed by tools/rebuild_program.py
 work/rebuild/
+
+# Disassembly exported from the local executable
+asm/
