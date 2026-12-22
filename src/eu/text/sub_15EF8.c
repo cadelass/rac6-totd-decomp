@@ -8,8 +8,6 @@
 
 #include "records.h"
 
-extern unsigned char sub_15B08(Selection *, Handle) LOCAL;
-
 unsigned char sub_15EF8(Selection *self)
 {
     return sub_15B08(self, self->record.handle);
