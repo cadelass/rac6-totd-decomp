@@ -19,7 +19,9 @@ typedef struct Entry {
     Model *model;
     char pad58[12];
     Word id;
-    char pad68[0x118];
+    char pad68[8];
+    Vec point;
+    char pad80[0x100];
 } Entry;
 
 struct Unit {

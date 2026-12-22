@@ -10,7 +10,7 @@
 extern unsigned sub_CC430(Table *, const Source *) LOCAL;
 extern unsigned sub_CC4C8(Table *) LOCAL;
 
-int sub_CC668(Table *table, Source *source)
+_Bool sub_CC668(Table *table, Source *source)
 {
     int i;
     if (sub_CC430(table, source) != -1)

@@ -3,7 +3,10 @@
 #ifndef DUEL_H
 #define DUEL_H
 #include "node.h"
-struct Party { Handle self; Handle others[6]; unsigned limit; int f_3c; };
+struct Party {
+    Handle self; Handle others[6]; unsigned limit; int f_3c;
+    Handle &other(int i) { return others[i]; }
+};
 struct Bearer { char pad_0[0x14]; Node *body; char pad_18[0x240]; Handle handle; char pad_260[0x2E0]; int f_540; bool f_544; float f_548; };
 struct Leader { char pad_0[0x54]; int f_54; };
 struct Duel {
@@ -22,7 +25,7 @@ struct Members { int f_0; unsigned short count; int f_8; } __attribute__((packed
 extern "C" Handle g_10650288;
 extern "C" void sub_CC708(Party *);
 extern "C" void sub_CC600(Party *, Node *);
-extern "C" int sub_CC668(Party *, Node *);
-extern "C" int sub_CC490(Party *, Node *);
+extern "C" bool sub_CC668(Party *, Node *);
+extern "C" bool sub_CC490(Party *, Node *);
 extern "C" void sub_CC420(Party *, Node *);
 #endif

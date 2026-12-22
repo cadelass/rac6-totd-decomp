@@ -1,6 +1,6 @@
 # European build sources (`BCES00052`)
 
-**232 byte-exact functions** (**55,228 bytes of verified extents**, 199 source files and 16 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
+**247 byte-exact functions** (**61,836 bytes of verified extents**, 214 source files and 16 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
 
 Per [docs/EUROPE.md](../../docs/EUROPE.md), these bodies earn no C credit toward the USA retail disc target (`BCUS98127`) and stay separate from `src/text/` until each function is paired and verified on `BCUS98127`.
 
@@ -193,15 +193,27 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000BF778` | `0x000BF778 .. 0x000BFC28` | 1200 | `_ZN5Actor12method_BF778Ev` | [sub_BF778.cpp](text/sub_BF778.cpp) |
 | `0x000BFC28` | `0x000BFC28 .. 0x000BFE40` | 536 | `_ZN5Actor12method_BFC28Ev` | [sub_BFC28.cpp](text/sub_BFC28.cpp) |
 | `0x000BFE40` | `0x000BFE40 .. 0x000C0210` | 976 | `_ZN5Actor12method_BFE40Ev` | [sub_BFE40.cpp](text/sub_BFE40.cpp) |
+| `0x000C0228` | `0x000C0228 .. 0x000C04A0` | 632 | `sub_C0228` | [sub_C0228.cpp](text/sub_C0228.cpp) |
 | `0x000C0EA8` | `0x000C0EA8 .. 0x000C0FF8` | 336 | `sub_C0EA8` | [sub_C0EA8.c](text/sub_C0EA8.c) |
+| `0x000C0FF8` | `0x000C0FF8 .. 0x000C1128` | 304 | `sub_C0FF8` | [sub_C0FF8.cpp](text/sub_C0FF8.cpp) |
 | `0x000C11B0` | `0x000C11B0 .. 0x000C1310` | 352 | `sub_C11B0` | [sub_C11B0.c](text/sub_C11B0.c) |
+| `0x000C1310` | `0x000C1310 .. 0x000C14B0` | 416 | `sub_C1310` | [sub_C1310.cpp](text/sub_C1310.cpp) |
 | `0x000C24D0` | `0x000C24D0 .. 0x000C24DC` | 12 | `_ZN11class_C24D0D1Ev` | [class_841828.cpp](text/class_841828.cpp) |
 | `0x000C24E0` | `0x000C24E0 .. 0x000C2514` | 52 | `_ZN11class_C24D0D0Ev` | [class_841828.cpp](text/class_841828.cpp) |
 | `0x000C28D0` | `0x000C28D0 .. 0x000C2A28` | 344 | `sub_C28D0` | [sub_C28D0.c](text/sub_C28D0.c) |
+| `0x000C2D30` | `0x000C2D30 .. 0x000C2ED8` | 424 | `sub_C2D30` | [sub_C2D30.c](text/sub_C2D30.c) |
 | `0x000C36E0` | `0x000C36E0 .. 0x000C37D0` | 240 | `sub_C36E0` | [sub_C36E0.c](text/sub_C36E0.c) |
+| `0x000C4558` | `0x000C4558 .. 0x000C45A0` | 72 | `sub_C4558` | [sub_C4558.c](text/sub_C4558.c) |
+| `0x000C6848` | `0x000C6848 .. 0x000C6C70` | 1064 | `sub_C6848` | [sub_C6848.cpp](text/sub_C6848.cpp) |
+| `0x000C6D58` | `0x000C6D58 .. 0x000C6DAC` | 84 | `sub_C6D58` | [sub_C6D58.c](text/sub_C6D58.c) |
+| `0x000C6DB0` | `0x000C6DB0 .. 0x000C6E08` | 88 | `sub_C6DB0` | [sub_C6DB0.c](text/sub_C6DB0.c) |
 | `0x000C6E08` | `0x000C6E08 .. 0x000C6ED0` | 200 | `sub_C6E08` | [sub_C6E08.c](text/sub_C6E08.c) |
+| `0x000C71E0` | `0x000C71E0 .. 0x000C73F4` | 532 | `sub_C71E0` | [sub_C71E0.cpp](text/sub_C71E0.cpp) |
 | `0x000C73F8` | `0x000C73F8 .. 0x000C74CC` | 212 | `sub_C73F8` | [sub_C73F8.c](text/sub_C73F8.c) |
+| `0x000C7528` | `0x000C7528 .. 0x000C7828` | 768 | `sub_C7528` | [sub_C7528.cpp](text/sub_C7528.cpp) |
+| `0x000C7A70` | `0x000C7A70 .. 0x000C7C60` | 496 | `sub_C7A70` | [sub_C7A70.cpp](text/sub_C7A70.cpp) |
 | `0x000C80F8` | `0x000C80F8 .. 0x000C8178` | 128 | `sub_C80F8` | [sub_C80F8.cpp](text/sub_C80F8.cpp) |
+| `0x000C8250` | `0x000C8250 .. 0x000C83E0` | 400 | `sub_C8250` | [sub_C8250.cpp](text/sub_C8250.cpp) |
 | `0x000C83E0` | `0x000C83E0 .. 0x000C8580` | 416 | `sub_C83E0` | [sub_C83E0.c](text/sub_C83E0.c) |
 | `0x000C8580` | `0x000C8580 .. 0x000C8660` | 224 | `sub_C8580` | [sub_C8580.cpp](text/sub_C8580.cpp) |
 | `0x000C8660` | `0x000C8660 .. 0x000C8798` | 312 | `sub_C8660` | [sub_C8660.cpp](text/sub_C8660.cpp) |
@@ -212,6 +224,7 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000C9960` | `0x000C9960 .. 0x000C9A08` | 168 | `sub_C9960` | [sub_C9960.cpp](text/sub_C9960.cpp) |
 | `0x000C9A08` | `0x000C9A08 .. 0x000C9AB0` | 168 | `sub_C9A08` | [sub_C9A08.cpp](text/sub_C9A08.cpp) |
 | `0x000C9AB0` | `0x000C9AB0 .. 0x000C9C30` | 384 | `sub_C9AB0` | [sub_C9AB0.cpp](text/sub_C9AB0.cpp) |
+| `0x000C9DD0` | `0x000C9DD0 .. 0x000C9E50` | 128 | `sub_C9DD0` | [sub_C9DD0.cpp](text/sub_C9DD0.cpp) |
 | `0x000C9F78` | `0x000C9F78 .. 0x000C9FC4` | 76 | `sub_C9F78` | [sub_C9F78.cpp](text/sub_C9F78.cpp) |
 | `0x000C9FC8` | `0x000C9FC8 .. 0x000CA0C0` | 248 | `sub_C9FC8` | [sub_C9FC8.cpp](text/sub_C9FC8.cpp) |
 | `0x000CA0C0` | `0x000CA0C0 .. 0x000CA100` | 64 | `sub_CA0C0` | [sub_CA0C0.cpp](text/sub_CA0C0.cpp) |
@@ -243,12 +256,14 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000CBB78` | `0x000CBB78 .. 0x000CBB84` | 12 | `_ZN12class_844220D1Ev` | [class_844220.cpp](text/class_844220.cpp) |
 | `0x000CBB88` | `0x000CBB88 .. 0x000CBBBC` | 52 | `_ZN12class_844220D0Ev` | [class_844220.cpp](text/class_844220.cpp) |
 | `0x000CBC10` | `0x000CBC10 .. 0x000CBC94` | 132 | `sub_CBC10` | [sub_CBC10.cpp](text/sub_CBC10.cpp) |
+| `0x000CBC98` | `0x000CBC98 .. 0x000CC060` | 968 | `sub_CBC98` | [sub_CBC98.cpp](text/sub_CBC98.cpp) |
 | `0x000CC060` | `0x000CC060 .. 0x000CC1C8` | 360 | `sub_CC060` | [sub_CC060.cpp](text/sub_CC060.cpp) |
 | `0x000CC490` | `0x000CC490 .. 0x000CC4C8` | 56 | `sub_CC490` | [sub_CC490.c](text/sub_CC490.c) |
 | `0x000CC4C8` | `0x000CC4C8 .. 0x000CC5C8` | 256 | `sub_CC4C8` | [sub_CC4C8.c](text/sub_CC4C8.c) |
 | `0x000CC5C8` | `0x000CC5C8 .. 0x000CC600` | 56 | `sub_CC5C8` | [sub_CC5C8.c](text/sub_CC5C8.c) |
 | `0x000CC600` | `0x000CC600 .. 0x000CC668` | 104 | `sub_CC600` | [sub_CC600.c](text/sub_CC600.c) |
 | `0x000CC668` | `0x000CC668 .. 0x000CC708` | 160 | `sub_CC668` | [sub_CC668.c](text/sub_CC668.c) |
+| `0x000CC708` | `0x000CC708 .. 0x000CC7F0` | 232 | `sub_CC708` | [sub_CC708.cpp](text/sub_CC708.cpp) |
 | `0x000CC910` | `0x000CC910 .. 0x000CC954` | 68 | `sub_CC910` | [sub_CC910.c](text/sub_CC910.c) |
 | `0x000CC960` | `0x000CC960 .. 0x000CC9DC` | 124 | `sub_CC960` | [sub_CC960.c](text/sub_CC960.c) |
 | `0x000CCDE0` | `0x000CCDE0 .. 0x000CCF08` | 296 | `sub_CCDE0` | [sub_CCDE0.c](text/sub_CCDE0.c) |

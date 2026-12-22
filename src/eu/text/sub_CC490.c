@@ -8,7 +8,7 @@
 #include "table.h"
 extern unsigned sub_CC430(Table *, const Source *) LOCAL;
 
-int sub_CC490(Table *table, const Source *source)
+_Bool sub_CC490(Table *table, const Source *source)
 {
     return sub_CC430(table, source) != -1;
 }
