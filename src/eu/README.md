@@ -1,6 +1,6 @@
 # European build sources (`BCES00052`)
 
-**247 byte-exact functions** (**61,836 bytes of verified extents**, 214 source files and 16 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
+**239 byte-exact functions** (**61,488 bytes of verified extents**, 210 source files and 16 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
 
 Per [docs/EUROPE.md](../../docs/EUROPE.md), these bodies earn no C credit toward the USA retail disc target (`BCUS98127`) and stay separate from `src/text/` until each function is paired and verified on `BCUS98127`.
 
@@ -24,7 +24,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 * `sub_14628.c` uses `__builtin_expect` as a stand-in for an unconfirmed branch-prediction hint on the flag test.
 * Provisional structural hypotheses to confirm before US promotion: the `Owner` base class in `sub_BFE40.cpp`, the `bool ready` guard local in `sub_BF200.cpp`, `sub_B9C20` co-located with the static-initialization routines in `unit_B9B90.cpp`, and the shared local headers (`actor.h`, `parts.h`, `records.h`, `state.h`).
 * The unit handle has scalar and one-field record views in `actor.h`. The original declaration remains provisional.
-* The destructor pair in `class_841828.cpp` uses a provisional base-class hierarchy.
 * The class hierarchies, partial object layouts and inferred names in the clue and party routines remain provisional.
 
 ## Functions
@@ -62,8 +61,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000174A0` | `0x000174A0 .. 0x00017578` | 216 | `sub_174A0` | [sub_174A0.c](text/sub_174A0.c) |
 | `0x000176D8` | `0x000176D8 .. 0x000177DC` | 260 | `sub_176D8` | [sub_176D8.c](text/sub_176D8.c) |
 | `0x000178E0` | `0x000178E0 .. 0x0001796C` | 140 | `sub_178E0` | [sub_178E0.c](text/sub_178E0.c) |
-| `0x00017970` | `0x00017970 .. 0x0001797C` | 12 | `_ZN12class_841A30D1Ev` | [class_841A30.cpp](text/class_841A30.cpp) |
-| `0x00017980` | `0x00017980 .. 0x000179B4` | 52 | `_ZN12class_841A30D0Ev` | [class_841A30.cpp](text/class_841A30.cpp) |
 | `0x000179B8` | `0x000179B8 .. 0x00017A70` | 184 | `sub_179B8` | [sub_179B8.c](text/sub_179B8.c) |
 | `0x00017B70` | `0x00017B70 .. 0x00017C80` | 272 | `sub_17B70` | [sub_17B70.c](text/sub_17B70.c) |
 | `0x00017C80` | `0x00017C80 .. 0x00017D10` | 144 | `sub_17C80` | [sub_17C80.c](text/sub_17C80.c) |
@@ -93,8 +90,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x0001B3F8` | `0x0001B3F8 .. 0x0001B550` | 344 | `sub_1B3F8` | [sub_1B3F8.c](text/sub_1B3F8.c) |
 | `0x0001B6E8` | `0x0001B6E8 .. 0x0001B764` | 124 | `sub_1B6E8` | [sub_1B6E8.c](text/sub_1B6E8.c) |
 | `0x0001BAC8` | `0x0001BAC8 .. 0x0001C0B0` | 1512 | `sub_1BAC8` | [sub_1BAC8.c](text/sub_1BAC8.c) |
-| `0x0001C0B0` | `0x0001C0B0 .. 0x0001C0BC` | 12 | `_ZN12class_841CD0D1Ev` | [class_841CD0.cpp](text/class_841CD0.cpp) |
-| `0x0001C0C0` | `0x0001C0C0 .. 0x0001C0F4` | 52 | `_ZN12class_841CD0D0Ev` | [class_841CD0.cpp](text/class_841CD0.cpp) |
 | `0x0001C0F8` | `0x0001C0F8 .. 0x0001C188` | 144 | `sub_1C0F8` | [sub_1C0F8.c](text/sub_1C0F8.c) |
 | `0x0001C1F0` | `0x0001C1F0 .. 0x0001C2F0` | 256 | `sub_1C1F0` | [sub_1C1F0.c](text/sub_1C1F0.c) |
 | `0x0001C2F0` | `0x0001C2F0 .. 0x0001C510` | 544 | `sub_1C2F0` | [sub_1C2F0.c](text/sub_1C2F0.c) |
@@ -198,8 +193,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000C0FF8` | `0x000C0FF8 .. 0x000C1128` | 304 | `sub_C0FF8` | [sub_C0FF8.cpp](text/sub_C0FF8.cpp) |
 | `0x000C11B0` | `0x000C11B0 .. 0x000C1310` | 352 | `sub_C11B0` | [sub_C11B0.c](text/sub_C11B0.c) |
 | `0x000C1310` | `0x000C1310 .. 0x000C14B0` | 416 | `sub_C1310` | [sub_C1310.cpp](text/sub_C1310.cpp) |
-| `0x000C24D0` | `0x000C24D0 .. 0x000C24DC` | 12 | `_ZN11class_C24D0D1Ev` | [class_841828.cpp](text/class_841828.cpp) |
-| `0x000C24E0` | `0x000C24E0 .. 0x000C2514` | 52 | `_ZN11class_C24D0D0Ev` | [class_841828.cpp](text/class_841828.cpp) |
 | `0x000C28D0` | `0x000C28D0 .. 0x000C2A28` | 344 | `sub_C28D0` | [sub_C28D0.c](text/sub_C28D0.c) |
 | `0x000C2D30` | `0x000C2D30 .. 0x000C2ED8` | 424 | `sub_C2D30` | [sub_C2D30.c](text/sub_C2D30.c) |
 | `0x000C36E0` | `0x000C36E0 .. 0x000C37D0` | 240 | `sub_C36E0` | [sub_C36E0.c](text/sub_C36E0.c) |
@@ -233,8 +226,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000CA290` | `0x000CA290 .. 0x000CA3A8` | 280 | `sub_CA290` | [sub_CA290.cpp](text/sub_CA290.cpp) |
 | `0x000CA3A8` | `0x000CA3A8 .. 0x000CA550` | 424 | `sub_CA3A8` | [sub_CA3A8.cpp](text/sub_CA3A8.cpp) |
 | `0x000CA550` | `0x000CA550 .. 0x000CA6B0` | 352 | `sub_CA550` | [sub_CA550.cpp](text/sub_CA550.cpp) |
-| `0x000CAAE0` | `0x000CAAE0 .. 0x000CAB34` | 84 | `_ZN12class_844198D0Ev` | [class_844198.cpp](text/class_844198.cpp) |
-| `0x000CAB38` | `0x000CAB38 .. 0x000CAB80` | 72 | `_ZN12class_844198D1Ev` | [class_844198.cpp](text/class_844198.cpp) |
 | `0x000CAB80` | `0x000CAB80 .. 0x000CAC10` | 144 | `sub_CAB80` | [sub_CAB80.cpp](text/sub_CAB80.cpp) |
 | `0x000CACE8` | `0x000CACE8 .. 0x000CAD3C` | 84 | `sub_CACE8` | [sub_CACE8.cpp](text/sub_CACE8.cpp) |
 | `0x000CAD40` | `0x000CAD40 .. 0x000CADE8` | 168 | `sub_CAD40` | [sub_CAD40.cpp](text/sub_CAD40.cpp) |
