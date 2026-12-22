@@ -1,6 +1,6 @@
 # European build sources (`BCES00052`)
 
-**230 byte-exact functions** (**54,460 bytes of verified extents**, 197 source files and 15 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
+**232 byte-exact functions** (**55,228 bytes of verified extents**, 199 source files and 16 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
 
 Per [docs/EUROPE.md](../../docs/EUROPE.md), these bodies earn no C credit toward the USA retail disc target (`BCUS98127`) and stay separate from `src/text/` until each function is paired and verified on `BCUS98127`.
 
@@ -194,6 +194,7 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000BFC28` | `0x000BFC28 .. 0x000BFE40` | 536 | `_ZN5Actor12method_BFC28Ev` | [sub_BFC28.cpp](text/sub_BFC28.cpp) |
 | `0x000BFE40` | `0x000BFE40 .. 0x000C0210` | 976 | `_ZN5Actor12method_BFE40Ev` | [sub_BFE40.cpp](text/sub_BFE40.cpp) |
 | `0x000C0EA8` | `0x000C0EA8 .. 0x000C0FF8` | 336 | `sub_C0EA8` | [sub_C0EA8.c](text/sub_C0EA8.c) |
+| `0x000C11B0` | `0x000C11B0 .. 0x000C1310` | 352 | `sub_C11B0` | [sub_C11B0.c](text/sub_C11B0.c) |
 | `0x000C24D0` | `0x000C24D0 .. 0x000C24DC` | 12 | `_ZN11class_C24D0D1Ev` | [class_841828.cpp](text/class_841828.cpp) |
 | `0x000C24E0` | `0x000C24E0 .. 0x000C2514` | 52 | `_ZN11class_C24D0D0Ev` | [class_841828.cpp](text/class_841828.cpp) |
 | `0x000C28D0` | `0x000C28D0 .. 0x000C2A28` | 344 | `sub_C28D0` | [sub_C28D0.c](text/sub_C28D0.c) |
@@ -201,6 +202,7 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000C6E08` | `0x000C6E08 .. 0x000C6ED0` | 200 | `sub_C6E08` | [sub_C6E08.c](text/sub_C6E08.c) |
 | `0x000C73F8` | `0x000C73F8 .. 0x000C74CC` | 212 | `sub_C73F8` | [sub_C73F8.c](text/sub_C73F8.c) |
 | `0x000C80F8` | `0x000C80F8 .. 0x000C8178` | 128 | `sub_C80F8` | [sub_C80F8.cpp](text/sub_C80F8.cpp) |
+| `0x000C83E0` | `0x000C83E0 .. 0x000C8580` | 416 | `sub_C83E0` | [sub_C83E0.c](text/sub_C83E0.c) |
 | `0x000C8580` | `0x000C8580 .. 0x000C8660` | 224 | `sub_C8580` | [sub_C8580.cpp](text/sub_C8580.cpp) |
 | `0x000C8660` | `0x000C8660 .. 0x000C8798` | 312 | `sub_C8660` | [sub_C8660.cpp](text/sub_C8660.cpp) |
 | `0x000C8798` | `0x000C8798 .. 0x000C8A08` | 624 | `sub_C8798` | [sub_C8798.cpp](text/sub_C8798.cpp) |
