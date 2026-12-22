@@ -1,6 +1,6 @@
 # The European build
 
-**Date:** 2026-12-20
+**Date:** 2026-12-22
 
 The European disc, `BCES00052` version 01.00, is a further build the
 accepted bodies can be run on.  The disc `BCUS98127` stays the target
@@ -18,7 +18,7 @@ PPU ELF here is the one RPCS3's decryption writes.
 * The code moved by a handful of distances, not one: a placement cannot be
   computed from a single offset.
 * Some data moved too.  Of the addresses in the table from `0x840000` on,
-  7 in the data segments from `0x00800000` and 55 from `0x10000000` differ:
+  7 in the data segments from `0x00800000` and 58 from `0x10000000` differ:
   TOC slots, strings and globals, by a few bytes each.  The rest are the
   target's.
 * The two destructors of `class_8512F8` are in the other order.
@@ -44,10 +44,11 @@ or a global's, may be one read from the European build - a call's target, a
 word a TOC slot holds - and the match then shows that it is consistent
 with the source, not that anything at that address was compared.
 
-Of the bodies the further proposals placed, two have bytes that occur more
-than once in the European text: the second functions of `unit_398B50.c`
-(459 times) and `unit_48B578.c` (4 times).  Each is as far from the first
-function of its file as on the disc, and that is what places it.
+Some bodies the further proposals place have bytes that occur more than
+once in the European text, such as the second functions of
+`unit_398B50.c` (459 times) and `unit_48B578.c` (4 times).  Each is as far
+from the first function of its file as on the disc, and that is what places
+it.
 
 ## Running it
 
@@ -61,7 +62,7 @@ python3 tools/verify_bodies.py --cell <the compiler's root> --eu
 The run compiles each source with `RAC6_EU` defined and links it at the
 addresses the table gives.  A file with an address the table does not place
 is listed as `not placed` and is not run, which does not fail the run.  On
-2026-12-20, all 9,486 claims match.
+2026-12-22, all 10,294 claims match.
 
 The table was built from bodies that match, so a run matching them again
 shows that the published files reproduce the result, and no more.  The
