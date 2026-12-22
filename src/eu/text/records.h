@@ -25,4 +25,9 @@ typedef struct {
 typedef struct { Node *nodes; char pad[12]; unsigned limit; } Pool;
 typedef struct { int group, current; } Cursor;
 typedef struct { char pad[48]; Vec position; char rest[80]; } Point;
+
+#ifdef __cplusplus
+extern "C"
+#endif
+unsigned char sub_15B08(Selection *, Handle) LOCAL;
 #endif
