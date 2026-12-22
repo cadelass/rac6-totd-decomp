@@ -11,35 +11,19 @@
  * Flags    : -O2 -falign-functions=4 -frename-registers
  */
 
-struct Entry {
-    char data[32];
-};
-struct Anim {
-    char pad_0[0x40];
-    struct Entry *f_40;
-};
-struct Actor {
-    char pad_0[0x54];
-    struct Anim *f_54;
-};
-struct Owner {
-    char pad_0[0x14];
-    struct Actor *f_14;
-};
+#include "clip_pick.h"
+
 struct Object {
     char pad_0[4];
     char *f_4;
     char pad_8[8];
-    struct Owner *f_10;
+    Unit *f_10;
     char pad_14[0x10];
     float f_24;
 };
 
-extern unsigned int g_106755B0;
-
 extern int sub_119A0(char *);
-extern int sub_14A48(struct Owner *, int);
-extern void sub_11230(struct Actor *, struct Entry *, float, float, float);
+extern void sub_11230(Entry *, Clip *, float, float, float);
 
 void sub_18BC0(struct Object *p0, int p1)
 {
@@ -50,21 +34,21 @@ void sub_18BC0(struct Object *p0, int p1)
     switch (p1) {
     case 0: {
         if (sub_119A0(p0->f_4) != 1) {
-            struct Owner *o = p0->f_10;
-            int idx = sub_14A48(o, 1);
+            Unit *o = p0->f_10;
+            Word idx = sub_14A48(o, 1);
             if (idx != -1)
-                sub_11230(o->f_14, &o->f_14->f_54->f_40[idx], 0.0f, 1.0f, 0.25f);
+                sub_11230(o->entry, &o->entry->model->clips[idx], 0.0f, 1.0f, 0.25f);
         }
         break;
     }
     case 1: {
         if (sub_119A0(p0->f_4) != 28) {
-            struct Owner *o = p0->f_10;
-            int idx = sub_14A48(o, 28);
+            Unit *o = p0->f_10;
+            Word idx = sub_14A48(o, 28);
             if (idx == -1) {
                 sub_18BC0(p0, 0);
             } else {
-                sub_11230(o->f_14, &o->f_14->f_54->f_40[idx], 0.0f, 1.0f, 0.25f);
+                sub_11230(o->entry, &o->entry->model->clips[idx], 0.0f, 1.0f, 0.25f);
             }
         }
         break;

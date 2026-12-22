@@ -1,6 +1,6 @@
 # European build sources (`BCES00052`)
 
-**153 byte-exact functions** (**34,924 bytes**, 124 source files plus 4 local headers: `actor.h`, `parts.h`, `records.h`, `state.h`) verified against the European retail disc **`BCES00052` v01.00** only.
+**230 byte-exact functions** (**54,460 bytes of verified extents**, 197 source files and 15 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
 
 Per [docs/EUROPE.md](../../docs/EUROPE.md), these bodies earn no C credit toward the USA retail disc target (`BCUS98127`) and stay separate from `src/text/` until each function is paired and verified on `BCUS98127`.
 
@@ -23,6 +23,9 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 * `config_collectors.c` and `sub_B9A68.c` refer to the retail source path (`lua_config_methods_file` at `0x10019668`) and name-pool offset (`g_100062E0 + 0x308`) as external globals rather than embedding a drive-letter path literal.
 * `sub_14628.c` uses `__builtin_expect` as a stand-in for an unconfirmed branch-prediction hint on the flag test.
 * Provisional structural hypotheses to confirm before US promotion: the `Owner` base class in `sub_BFE40.cpp`, the `bool ready` guard local in `sub_BF200.cpp`, `sub_B9C20` co-located with the static-initialization routines in `unit_B9B90.cpp`, and the shared local headers (`actor.h`, `parts.h`, `records.h`, `state.h`).
+* The unit handle has scalar and one-field record views in `actor.h`. The original declaration remains provisional.
+* The destructor pair in `class_841828.cpp` uses a provisional base-class hierarchy.
+* The class hierarchies, partial object layouts and inferred names in the clue and party routines remain provisional.
 
 ## Functions
 
@@ -36,6 +39,7 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x00014798` | `0x00014798 .. 0x00014868` | 208 | `sub_14798` | [sub_14798.c](text/sub_14798.c) |
 | `0x00014898` | `0x00014898 .. 0x000148DC` | 68 | `sub_14898` | [sub_14898.c](text/sub_14898.c) |
 | `0x00014900` | `0x00014900 .. 0x000149A0` | 160 | `sub_14900` | [sub_14900.c](text/sub_14900.c) |
+| `0x00014A48` | `0x00014A48 .. 0x00014BF0` | 424 | `sub_14A48` | [sub_14A48.c](text/sub_14A48.c) |
 | `0x00014D88` | `0x00014D88 .. 0x00014F28` | 416 | `sub_14D88` | [sub_14D88.c](text/sub_14D88.c) |
 | `0x00014F28` | `0x00014F28 .. 0x00014F9C` | 116 | `sub_14F28` | [sub_14F28.c](text/sub_14F28.c) |
 | `0x00014FA0` | `0x00014FA0 .. 0x00015074` | 212 | `sub_14FA0` | [sub_14FA0.c](text/sub_14FA0.c) |
@@ -43,10 +47,13 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000151C0` | `0x000151C0 .. 0x000153F4` | 564 | `_ZN5Actor12method_151C0Ev` | [sub_151C0.cpp](text/sub_151C0.cpp) |
 | `0x00015610` | `0x00015610 .. 0x00015728` | 280 | `sub_15610` | [sub_15610.c](text/sub_15610.c) |
 | `0x00015870` | `0x00015870 .. 0x0001588C` | 28 | `sub_15870` | [sub_15870.c](text/sub_15870.c) |
+| `0x00015940` | `0x00015940 .. 0x000159F8` | 184 | `sub_15940` | [sub_15940.c](text/sub_15940.c) |
 | `0x00015A28` | `0x00015A28 .. 0x00015B08` | 224 | `sub_15A28` | [sub_15A28.c](text/sub_15A28.c) |
+| `0x00015B08` | `0x00015B08 .. 0x00015D18` | 528 | `sub_15B08` | [sub_15B08.cpp](text/sub_15B08.cpp) |
 | `0x00015EE8` | `0x00015EE8 .. 0x00015EF4` | 12 | `sub_15EE8` | [sub_15EE8.c](text/sub_15EE8.c) |
 | `0x00015EF8` | `0x00015EF8 .. 0x00015F28` | 48 | `sub_15EF8` | [sub_15EF8.c](text/sub_15EF8.c) |
 | `0x00015F28` | `0x00015F28 .. 0x00015F64` | 60 | `sub_15F28` | [sub_15F28.c](text/sub_15F28.c) |
+| `0x00015F68` | `0x00015F68 .. 0x00016020` | 184 | `sub_15F68` | [sub_15F68.c](text/sub_15F68.c) |
 | `0x00016128` | `0x00016128 .. 0x00016184` | 92 | `sub_16128` | [sub_16128.c](text/sub_16128.c) |
 | `0x00016580` | `0x00016580 .. 0x00016634` | 180 | `sub_16580` | [sub_16580.c](text/sub_16580.c) |
 | `0x00016D30` | `0x00016D30 .. 0x00016D74` | 68 | `sub_16D30` | [sub_16D30.c](text/sub_16D30.c) |
@@ -85,12 +92,15 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x0001AB28` | `0x0001AB28 .. 0x0001ACF0` | 456 | `sub_1AB28` | [sub_1AB28.c](text/sub_1AB28.c) |
 | `0x0001B3F8` | `0x0001B3F8 .. 0x0001B550` | 344 | `sub_1B3F8` | [sub_1B3F8.c](text/sub_1B3F8.c) |
 | `0x0001B6E8` | `0x0001B6E8 .. 0x0001B764` | 124 | `sub_1B6E8` | [sub_1B6E8.c](text/sub_1B6E8.c) |
+| `0x0001BAC8` | `0x0001BAC8 .. 0x0001C0B0` | 1512 | `sub_1BAC8` | [sub_1BAC8.c](text/sub_1BAC8.c) |
 | `0x0001C0B0` | `0x0001C0B0 .. 0x0001C0BC` | 12 | `_ZN12class_841CD0D1Ev` | [class_841CD0.cpp](text/class_841CD0.cpp) |
 | `0x0001C0C0` | `0x0001C0C0 .. 0x0001C0F4` | 52 | `_ZN12class_841CD0D0Ev` | [class_841CD0.cpp](text/class_841CD0.cpp) |
 | `0x0001C0F8` | `0x0001C0F8 .. 0x0001C188` | 144 | `sub_1C0F8` | [sub_1C0F8.c](text/sub_1C0F8.c) |
 | `0x0001C1F0` | `0x0001C1F0 .. 0x0001C2F0` | 256 | `sub_1C1F0` | [sub_1C1F0.c](text/sub_1C1F0.c) |
 | `0x0001C2F0` | `0x0001C2F0 .. 0x0001C510` | 544 | `sub_1C2F0` | [sub_1C2F0.c](text/sub_1C2F0.c) |
+| `0x0001C900` | `0x0001C900 .. 0x0001C9B0` | 176 | `sub_1C900` | [sub_1C900.c](text/sub_1C900.c) |
 | `0x0001D240` | `0x0001D240 .. 0x0001D400` | 448 | `sub_1D240` | [sub_1D240.c](text/sub_1D240.c) |
+| `0x0001D400` | `0x0001D400 .. 0x0001D7A8` | 936 | `sub_1D400` | [sub_1D400.c](text/sub_1D400.c) |
 | `0x0001DCC0` | `0x0001DCC0 .. 0x0001DD50` | 144 | `sub_1DCC0` | [sub_1DCC0.c](text/sub_1DCC0.c) |
 | `0x0001DED8` | `0x0001DED8 .. 0x0001DF24` | 76 | `sub_1DED8` | [sub_1DED8.c](text/sub_1DED8.c) |
 | `0x0001DF28` | `0x0001DF28 .. 0x0001E050` | 296 | `sub_1DF28` | [sub_1DF28.c](text/sub_1DF28.c) |
@@ -101,6 +111,7 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x0001EC88` | `0x0001EC88 .. 0x0001ED1C` | 148 | `sub_1EC88` | [sub_1EC88.c](text/sub_1EC88.c) |
 | `0x0001ED20` | `0x0001ED20 .. 0x0001EED8` | 440 | `sub_1ED20` | [sub_1ED20.c](text/sub_1ED20.c) |
 | `0x0001EED8` | `0x0001EED8 .. 0x0001EF7C` | 164 | `sub_1EED8` | [sub_1EED8.c](text/sub_1EED8.c) |
+| `0x0001EF80` | `0x0001EF80 .. 0x0001F208` | 648 | `sub_1EF80` | [sub_1EF80.c](text/sub_1EF80.c) |
 | `0x0001F208` | `0x0001F208 .. 0x0001F20C` | 4 | `sub_1F208` | [sub_1F208.c](text/sub_1F208.c) |
 | `0x0001F210` | `0x0001F210 .. 0x0001F2B0` | 160 | `sub_1F210` | [sub_1F210.c](text/sub_1F210.c) |
 | `0x0001F2B0` | `0x0001F2B0 .. 0x0001F344` | 148 | `sub_1F2B0` | [sub_1F2B0.c](text/sub_1F2B0.c) |
@@ -109,6 +120,7 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x0001F9D8` | `0x0001F9D8 .. 0x0001FB18` | 320 | `sub_1F9D8` | [sub_1F9D8.c](text/sub_1F9D8.c) |
 | `0x0001FB18` | `0x0001FB18 .. 0x0001FB94` | 124 | `sub_1FB18` | [sub_1FB18.c](text/sub_1FB18.c) |
 | `0x0001FDF8` | `0x0001FDF8 .. 0x0001FE38` | 64 | `sub_1FDF8` | [sub_1FDF8.c](text/sub_1FDF8.c) |
+| `0x0001FE38` | `0x0001FE38 .. 0x00020228` | 1008 | `sub_1FE38` | [sub_1FE38.c](text/sub_1FE38.c) |
 | `0x000B5AD8` | `0x000B5AD8 .. 0x000B5B38` | 96 | `tolua_collect_WeaponConfig` | [config_collectors.c](text/config_collectors.c) |
 | `0x000B5B38` | `0x000B5B38 .. 0x000B5B9C` | 100 | `tolua_collect_BossAsteroidCrusherConfig` | [config_collectors.c](text/config_collectors.c) |
 | `0x000B5BA0` | `0x000B5BA0 .. 0x000B5C04` | 100 | `tolua_collect_SpaceDestructibleConfig` | [config_collectors.c](text/config_collectors.c) |
@@ -181,3 +193,71 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000BF778` | `0x000BF778 .. 0x000BFC28` | 1200 | `_ZN5Actor12method_BF778Ev` | [sub_BF778.cpp](text/sub_BF778.cpp) |
 | `0x000BFC28` | `0x000BFC28 .. 0x000BFE40` | 536 | `_ZN5Actor12method_BFC28Ev` | [sub_BFC28.cpp](text/sub_BFC28.cpp) |
 | `0x000BFE40` | `0x000BFE40 .. 0x000C0210` | 976 | `_ZN5Actor12method_BFE40Ev` | [sub_BFE40.cpp](text/sub_BFE40.cpp) |
+| `0x000C0EA8` | `0x000C0EA8 .. 0x000C0FF8` | 336 | `sub_C0EA8` | [sub_C0EA8.c](text/sub_C0EA8.c) |
+| `0x000C24D0` | `0x000C24D0 .. 0x000C24DC` | 12 | `_ZN11class_C24D0D1Ev` | [class_841828.cpp](text/class_841828.cpp) |
+| `0x000C24E0` | `0x000C24E0 .. 0x000C2514` | 52 | `_ZN11class_C24D0D0Ev` | [class_841828.cpp](text/class_841828.cpp) |
+| `0x000C28D0` | `0x000C28D0 .. 0x000C2A28` | 344 | `sub_C28D0` | [sub_C28D0.c](text/sub_C28D0.c) |
+| `0x000C36E0` | `0x000C36E0 .. 0x000C37D0` | 240 | `sub_C36E0` | [sub_C36E0.c](text/sub_C36E0.c) |
+| `0x000C6E08` | `0x000C6E08 .. 0x000C6ED0` | 200 | `sub_C6E08` | [sub_C6E08.c](text/sub_C6E08.c) |
+| `0x000C73F8` | `0x000C73F8 .. 0x000C74CC` | 212 | `sub_C73F8` | [sub_C73F8.c](text/sub_C73F8.c) |
+| `0x000C80F8` | `0x000C80F8 .. 0x000C8178` | 128 | `sub_C80F8` | [sub_C80F8.cpp](text/sub_C80F8.cpp) |
+| `0x000C8580` | `0x000C8580 .. 0x000C8660` | 224 | `sub_C8580` | [sub_C8580.cpp](text/sub_C8580.cpp) |
+| `0x000C8660` | `0x000C8660 .. 0x000C8798` | 312 | `sub_C8660` | [sub_C8660.cpp](text/sub_C8660.cpp) |
+| `0x000C8798` | `0x000C8798 .. 0x000C8A08` | 624 | `sub_C8798` | [sub_C8798.cpp](text/sub_C8798.cpp) |
+| `0x000C8A08` | `0x000C8A08 .. 0x000C8BE4` | 476 | `sub_C8A08` | [sub_C8A08.cpp](text/sub_C8A08.cpp) |
+| `0x000C8E00` | `0x000C8E00 .. 0x000C9070` | 624 | `sub_C8E00` | [sub_C8E00.cpp](text/sub_C8E00.cpp) |
+| `0x000C98E8` | `0x000C98E8 .. 0x000C9960` | 120 | `sub_C98E8` | [sub_C98E8.cpp](text/sub_C98E8.cpp) |
+| `0x000C9960` | `0x000C9960 .. 0x000C9A08` | 168 | `sub_C9960` | [sub_C9960.cpp](text/sub_C9960.cpp) |
+| `0x000C9A08` | `0x000C9A08 .. 0x000C9AB0` | 168 | `sub_C9A08` | [sub_C9A08.cpp](text/sub_C9A08.cpp) |
+| `0x000C9AB0` | `0x000C9AB0 .. 0x000C9C30` | 384 | `sub_C9AB0` | [sub_C9AB0.cpp](text/sub_C9AB0.cpp) |
+| `0x000C9F78` | `0x000C9F78 .. 0x000C9FC4` | 76 | `sub_C9F78` | [sub_C9F78.cpp](text/sub_C9F78.cpp) |
+| `0x000C9FC8` | `0x000C9FC8 .. 0x000CA0C0` | 248 | `sub_C9FC8` | [sub_C9FC8.cpp](text/sub_C9FC8.cpp) |
+| `0x000CA0C0` | `0x000CA0C0 .. 0x000CA100` | 64 | `sub_CA0C0` | [sub_CA0C0.cpp](text/sub_CA0C0.cpp) |
+| `0x000CA100` | `0x000CA100 .. 0x000CA1C0` | 192 | `sub_CA100` | [sub_CA100.cpp](text/sub_CA100.cpp) |
+| `0x000CA1C0` | `0x000CA1C0 .. 0x000CA290` | 208 | `sub_CA1C0` | [sub_CA1C0.cpp](text/sub_CA1C0.cpp) |
+| `0x000CA290` | `0x000CA290 .. 0x000CA3A8` | 280 | `sub_CA290` | [sub_CA290.cpp](text/sub_CA290.cpp) |
+| `0x000CA3A8` | `0x000CA3A8 .. 0x000CA550` | 424 | `sub_CA3A8` | [sub_CA3A8.cpp](text/sub_CA3A8.cpp) |
+| `0x000CA550` | `0x000CA550 .. 0x000CA6B0` | 352 | `sub_CA550` | [sub_CA550.cpp](text/sub_CA550.cpp) |
+| `0x000CAAE0` | `0x000CAAE0 .. 0x000CAB34` | 84 | `_ZN12class_844198D0Ev` | [class_844198.cpp](text/class_844198.cpp) |
+| `0x000CAB38` | `0x000CAB38 .. 0x000CAB80` | 72 | `_ZN12class_844198D1Ev` | [class_844198.cpp](text/class_844198.cpp) |
+| `0x000CAB80` | `0x000CAB80 .. 0x000CAC10` | 144 | `sub_CAB80` | [sub_CAB80.cpp](text/sub_CAB80.cpp) |
+| `0x000CACE8` | `0x000CACE8 .. 0x000CAD3C` | 84 | `sub_CACE8` | [sub_CACE8.cpp](text/sub_CACE8.cpp) |
+| `0x000CAD40` | `0x000CAD40 .. 0x000CADE8` | 168 | `sub_CAD40` | [sub_CAD40.cpp](text/sub_CAD40.cpp) |
+| `0x000CADE8` | `0x000CADE8 .. 0x000CAE88` | 160 | `sub_CADE8` | [sub_CADE8.cpp](text/sub_CADE8.cpp) |
+| `0x000CAE88` | `0x000CAE88 .. 0x000CAFD0` | 328 | `sub_CAE88` | [sub_CAE88.cpp](text/sub_CAE88.cpp) |
+| `0x000CAFD0` | `0x000CAFD0 .. 0x000CB148` | 376 | `sub_CAFD0` | [sub_CAFD0.cpp](text/sub_CAFD0.cpp) |
+| `0x000CB148` | `0x000CB148 .. 0x000CB290` | 328 | `sub_CB148` | [sub_CB148.cpp](text/sub_CB148.cpp) |
+| `0x000CB290` | `0x000CB290 .. 0x000CB3A8` | 280 | `sub_CB290` | [sub_CB290.cpp](text/sub_CB290.cpp) |
+| `0x000CB3A8` | `0x000CB3A8 .. 0x000CB448` | 160 | `sub_CB3A8` | [sub_CB3A8.cpp](text/sub_CB3A8.cpp) |
+| `0x000CB448` | `0x000CB448 .. 0x000CB454` | 12 | `_ZN12class_8441D8D1Ev` | [class_8441D8.cpp](text/class_8441D8.cpp) |
+| `0x000CB458` | `0x000CB458 .. 0x000CB48C` | 52 | `_ZN12class_8441D8D0Ev` | [class_8441D8.cpp](text/class_8441D8.cpp) |
+| `0x000CB4D8` | `0x000CB4D8 .. 0x000CB514` | 60 | `sub_CB4D8` | [sub_CB4D8.cpp](text/sub_CB4D8.cpp) |
+| `0x000CB528` | `0x000CB528 .. 0x000CB5F8` | 208 | `sub_CB528` | [sub_CB528.cpp](text/sub_CB528.cpp) |
+| `0x000CB658` | `0x000CB658 .. 0x000CB798` | 320 | `sub_CB658` | [sub_CB658.cpp](text/sub_CB658.cpp) |
+| `0x000CB798` | `0x000CB798 .. 0x000CB8C8` | 304 | `sub_CB798` | [sub_CB798.cpp](text/sub_CB798.cpp) |
+| `0x000CB8C8` | `0x000CB8C8 .. 0x000CB9B0` | 232 | `sub_CB8C8` | [sub_CB8C8.cpp](text/sub_CB8C8.cpp) |
+| `0x000CB9B0` | `0x000CB9B0 .. 0x000CBB18` | 360 | `sub_CB9B0` | [sub_CB9B0.cpp](text/sub_CB9B0.cpp) |
+| `0x000CBB18` | `0x000CBB18 .. 0x000CBB74` | 92 | `sub_CBB18` | [sub_CBB18.cpp](text/sub_CBB18.cpp) |
+| `0x000CBB78` | `0x000CBB78 .. 0x000CBB84` | 12 | `_ZN12class_844220D1Ev` | [class_844220.cpp](text/class_844220.cpp) |
+| `0x000CBB88` | `0x000CBB88 .. 0x000CBBBC` | 52 | `_ZN12class_844220D0Ev` | [class_844220.cpp](text/class_844220.cpp) |
+| `0x000CBC10` | `0x000CBC10 .. 0x000CBC94` | 132 | `sub_CBC10` | [sub_CBC10.cpp](text/sub_CBC10.cpp) |
+| `0x000CC060` | `0x000CC060 .. 0x000CC1C8` | 360 | `sub_CC060` | [sub_CC060.cpp](text/sub_CC060.cpp) |
+| `0x000CC490` | `0x000CC490 .. 0x000CC4C8` | 56 | `sub_CC490` | [sub_CC490.c](text/sub_CC490.c) |
+| `0x000CC4C8` | `0x000CC4C8 .. 0x000CC5C8` | 256 | `sub_CC4C8` | [sub_CC4C8.c](text/sub_CC4C8.c) |
+| `0x000CC5C8` | `0x000CC5C8 .. 0x000CC600` | 56 | `sub_CC5C8` | [sub_CC5C8.c](text/sub_CC5C8.c) |
+| `0x000CC600` | `0x000CC600 .. 0x000CC668` | 104 | `sub_CC600` | [sub_CC600.c](text/sub_CC600.c) |
+| `0x000CC668` | `0x000CC668 .. 0x000CC708` | 160 | `sub_CC668` | [sub_CC668.c](text/sub_CC668.c) |
+| `0x000CC910` | `0x000CC910 .. 0x000CC954` | 68 | `sub_CC910` | [sub_CC910.c](text/sub_CC910.c) |
+| `0x000CC960` | `0x000CC960 .. 0x000CC9DC` | 124 | `sub_CC960` | [sub_CC960.c](text/sub_CC960.c) |
+| `0x000CCDE0` | `0x000CCDE0 .. 0x000CCF08` | 296 | `sub_CCDE0` | [sub_CCDE0.c](text/sub_CCDE0.c) |
+| `0x000CE5B8` | `0x000CE5B8 .. 0x000CE650` | 152 | `sub_CE5B8` | [sub_CE5B8.c](text/sub_CE5B8.c) |
+| `0x000CF188` | `0x000CF188 .. 0x000CF1AC` | 36 | `sub_CF188` | [sub_CF188.c](text/sub_CF188.c) |
+| `0x000CF438` | `0x000CF438 .. 0x000CF558` | 288 | `sub_CF438` | [sub_CF438.c](text/sub_CF438.c) |
+| `0x000CF580` | `0x000CF580 .. 0x000CF614` | 148 | `sub_CF580` | [sub_CF580.c](text/sub_CF580.c) |
+| `0x000CF980` | `0x000CF980 .. 0x000CF99C` | 28 | `sub_CF980` | [sub_CF980.c](text/sub_CF980.c) |
+| `0x000CFA78` | `0x000CFA78 .. 0x000CFB18` | 160 | `sub_CFA78` | [sub_CFA78.c](text/sub_CFA78.c) |
+| `0x000CFB18` | `0x000CFB18 .. 0x000CFB48` | 48 | `sub_CFB18` | [sub_CFB18.c](text/sub_CFB18.c) |
+| `0x000CFB48` | `0x000CFB48 .. 0x000CFC58` | 272 | `sub_CFB48` | [sub_CFB48.c](text/sub_CFB48.c) |
+| `0x000CFD10` | `0x000CFD10 .. 0x000CFE30` | 288 | `sub_CFD10` | [sub_CFD10.c](text/sub_CFD10.c) |
+| `0x000CFE30` | `0x000CFE30 .. 0x000CFE8C` | 92 | `sub_CFE30` | [sub_CFE30.c](text/sub_CFE30.c) |
+| `0x000CFE90` | `0x000CFE90 .. 0x000D0058` | 456 | `sub_CFE90` | [sub_CFE90.c](text/sub_CFE90.c) |

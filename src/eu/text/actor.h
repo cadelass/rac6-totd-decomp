@@ -1,5 +1,6 @@
 typedef unsigned int Word;
 typedef unsigned long long Handle;
+typedef struct { Handle v; } HandleRef;
 typedef struct Vec { float x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Clip { char data[32]; } Clip;
 typedef struct Model {
@@ -26,7 +27,7 @@ struct Unit {
     char pad4[16];
     Entry *entry;
     char pad18[0x240];
-    Handle handle;
+    union { Handle handle; HandleRef ref; };
     char pad260[0x2f0];
     Word f550;
     char pad554[0x60];
@@ -58,7 +59,7 @@ typedef struct Phase {
 typedef struct Controller {
     char pad[40];
     Handle handle;
-    int index;
+    Word index;
     float f34, f38, f3c;
 } Controller;
 typedef struct Actor {
@@ -89,13 +90,15 @@ extern struct Pool {
     Word last;
 } g_1064FC80;
 extern struct Clock {
-    char pad[0xb4];
+    char pad[0xa4];
+    float step;
+    char pad_a8[0xc];
     float now;
 } g_10731D00;
 
-static inline Entry *lookup(Handle h)
+static inline Entry *lookup(HandleRef h)
 {
-    Word id = (h & g_10027BF0) >> g_10027BD0;
+    Word id = (g_10027BF0 & h.v) >> g_10027BD0;
     Word index = id & 0xffff;
     if (index <= g_1064FC80.last) {
         Entry *entry = &g_1064FC80.entries[index];
