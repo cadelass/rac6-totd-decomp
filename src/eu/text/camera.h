@@ -40,22 +40,22 @@ static inline _Bool consume_fresh(Phase *phase)
 }
 
 typedef struct {
-    char pad0[288];
-    char shape[16];
+    char pad0[16];
     Vec axis;
     Vec normal;
-    char pad150[20];
+    char pad30[20];
     float blend;
-    char pad168[152];
+    float height;
+} Shape;
+
+typedef struct {
+    char pad0[288];
+    Shape shape;
+    char pad170[144];
     float depth;
     char pad204[16];
     float a, b;
 } Target;
-
-typedef struct {
-    char pad0[72];
-    float height;
-} Shape;
 
 typedef struct {
     char pad0[32];

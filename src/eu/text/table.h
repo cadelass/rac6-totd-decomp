@@ -14,7 +14,9 @@ typedef struct __attribute__((aligned(16))) {
 } Vec;
 
 typedef struct {
-    char pad0[48];
+    char pad0[16];
+    Vec turn;
+    Vec axis;
     Vec position;
     Actor *actor;
     char pad44[4];

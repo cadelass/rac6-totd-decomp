@@ -17,21 +17,7 @@
  */
 
 #include "mover.h"
-#include "parts.h"
-
-struct Matrix { Vec row0, row1, row2, row3; };
-struct Moby {
-    Matrix transform;
-    char pad_40[0x14];
-    Model *model;
-    char pad_58[0x40];
-    Matrix *pose;
-    char pad_9c[0x34];
-    float scale;
-};
-
-extern "C" void sub_14250(Moby *);
-extern "C" void sub_13F70(Matrix *, const Matrix *, const Moby *);
+#include "moby.h"
 
 static inline void store(Vec *d, const Vec &s)
 {
