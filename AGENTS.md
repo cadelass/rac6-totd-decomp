@@ -46,6 +46,13 @@ not a MIPS one, and the retail build is stripped.
    raw instruction words, no artificial assembly barriers, and no edits to
    compiler output. A file-scope assembler-name label on a declaration is
    allowed solely to name a reference symbol; it must emit no instructions.
+   **One exception, which is not pure C evidence:** bodies of the European
+   build in `src/eu/fpu/` may use the inline assembly of `src/eu/fpu/FPU.h`,
+   one scalar FPU instruction per function (`fsqrt`, `fsel`, `fsub`, `fneg`,
+   `fabs`), where pure C does not reproduce the retail bytes. They must match
+   the complete body, are listed and counted apart, and earn no C credit. No
+   assembly is written outside that header, and nothing else in this rule is
+   relaxed.
 9. **Authored form, not steered codegen.** When the compiled bytes do not
    match, the answer is the *source*, not the compiler's mood. Recover the
    authentic form of the routine: where the values live, how many are live at
