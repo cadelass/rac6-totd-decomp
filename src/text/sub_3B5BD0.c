@@ -54,9 +54,10 @@
  *
  * The European build
  * ------------------
- * BCES00052 tests the byte at `0x52E6`.  `RAC6_EU`, which the tools define
- * for a run of that build, selects it (docs/EUROPE.md).  It earns no C
- * credit: the disc is the target.
+ * BCES00052 tests the byte at `0x52E6`, 0xA0 bytes before the disc's.
+ * `EU_SHIFT` is that distance under `RAC6_EU`, which the tools define for a
+ * run of that build, and zero otherwise (docs/EUROPE.md, "A field offset
+ * that moved").  It earns no C credit: the disc is the target.
  *
  * Reopening condition
  * -------------------
@@ -66,14 +67,14 @@
  */
 
 #ifdef RAC6_EU
-#define FLAG_OFFSET 0x52E6
+#define EU_SHIFT 0xA0
 #else
-#define FLAG_OFFSET 0x5386
+#define EU_SHIFT 0
 #endif
 
 int sub_3B5BD0(char *p0)
 {
-    if (*(const unsigned char *)(p0 + FLAG_OFFSET) != 0) {
+    if (*(const unsigned char *)(p0 + (0x5386 - EU_SHIFT)) != 0) {
         return 1;
     } else {
         return 0;

@@ -293,6 +293,11 @@ def write_table(args: argparse.Namespace) -> int:
     claims, problems = vb.read_claims(vb.SRC)
     for problem in problems:
         print("claim: %s" % problem, file=sys.stderr)
+    cells = {vb.MAIN_COMPILER: args.cell, vb.SECOND_COMPILER: args.cell_402}
+    skipped = {c.file for c in claims if not cells[c.compiler]}
+    if skipped:
+        print("not run, no root for their compiler: %d files" % len(skipped), flush=True)
+        claims = [c for c in claims if c.file not in skipped]
     with open(TARGET, encoding="utf-8") as handle:
         text = next(s for s in json.load(handle)["segments"] if s["role"] == "text")
     code_end = int(text["vaddr"], 16) + int(text["filesz"], 16)
@@ -306,7 +311,7 @@ def write_table(args: argparse.Namespace) -> int:
     with open(args.eu, "rb") as handle:
         elf = PpuElf(handle.read(), args.eu)
     stubs = {"disc": vb.stub_set(elf, eu_starts[0])}
-    options = {"cell": args.cell, "image": args.docker, "keep": None,
+    options = {"cells": cells, "image": args.docker, "keep": None,
                "elf": {"disc": args.eu}, "src": vb.SRC}
 
     places: dict[int, int] = {}
@@ -368,6 +373,8 @@ def main(argv: list[str] | None = None) -> int:
     one.set_defaults(run=write_catalogue)
     two = commands.add_parser("table", help="write the placements the body gate proves")
     two.add_argument("--cell", default=os.environ.get("RAC6_CELL"), required="RAC6_CELL" not in os.environ)
+    two.add_argument("--cell-402", default=os.environ.get("RAC6_CELL_402"),
+                     help="the second compiler's root (GCC 4.0.2); without it its files are not run")
     two.add_argument("--docker", default=os.environ.get("RAC6_DOCKER_IMAGE"))
     two.add_argument("--eu", default=os.environ.get("RAC6_EU_ELF", vb.DEFAULT_ELF["eu"]))
     two.add_argument("--jobs", type=int, default=os.cpu_count() or 4)

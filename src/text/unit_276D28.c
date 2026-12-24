@@ -1631,12 +1631,26 @@
  * * The names.  Each is an alias: it says the place on the disc, the
  *   target, where the function was found.
  *
+ * The European build
+ * ------------------
+ * In BCES00052 the structure `sub_28E678`, `sub_28E850`, `sub_28E920`,
+ * `sub_28EA00` and `sub_28EAE0` write is 0xA0 bytes smaller before the
+ * fields they write.  `RAC6_EU`, which the tools define for a run of that
+ * build, selects it (docs/EUROPE.md).  It earns no C credit: the disc is
+ * the target.
+ *
  * Reopening condition
  * -------------------
  * The source is a match; it is promoted.  If the build's compiler or its
  * flags ever change, the comparison has to be run again before the bodies
  * are counted.
  */
+
+#ifdef RAC6_EU
+#define EU_SHIFT 0xA0
+#else
+#define EU_SHIFT 0
+#endif
 
 struct sub_276D48_s0;
 struct sub_2793C8_s0;
@@ -15494,7 +15508,7 @@ struct sub_28E678_s1 {
     struct sub_28E678_s3 *f_40;
 };
 struct sub_28E678_s3 {
-    char pad_0[0x51DC];
+    char pad_0[0x51DC - EU_SHIFT];
     float f_51dc;
 };
 extern struct sub_279578_s1 g_101E8190[];
@@ -15773,7 +15787,7 @@ struct sub_28E850_s1 {
     struct sub_28E850_s3 *f_40;
 };
 struct sub_28E850_s3 {
-    char pad_0[0x51C8];
+    char pad_0[0x51C8 - EU_SHIFT];
     float f_51c8;
 };
 extern struct sub_279578_s1 g_101E8190[];
@@ -15916,7 +15930,7 @@ struct sub_28E920_s1 {
     struct sub_28E920_s3 *f_40;
 };
 struct sub_28E920_s3 {
-    char pad_0[0x51CC];
+    char pad_0[0x51CC - EU_SHIFT];
     float f_51cc;
     float f_51d0;
 };
@@ -16061,7 +16075,7 @@ struct sub_28EA00_s1 {
     struct sub_28EA00_s3 *f_40;
 };
 struct sub_28EA00_s3 {
-    char pad_0[0x51C0];
+    char pad_0[0x51C0 - EU_SHIFT];
     unsigned int f_51c0;
     unsigned int f_51c4;
 };
@@ -16206,7 +16220,7 @@ struct sub_28EAE0_s1 {
     struct sub_28EAE0_s3 *f_40;
 };
 struct sub_28EAE0_s3 {
-    char pad_0[0x51B8];
+    char pad_0[0x51B8 - EU_SHIFT];
     unsigned int f_51b8;
     unsigned int f_51bc;
 };

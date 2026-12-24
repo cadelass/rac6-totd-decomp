@@ -347,6 +347,14 @@ class ApartTest(unittest.TestCase):
         # a label of the code is left alone
         self.assertEqual(lines[lines.index(".L3:") - 1], "\tlwz 4,.LC1@toc(2)")
 
+    def test_the_alignment_of_an_entry_goes_into_its_section(self):
+        asm, entries, _pieces = vb.split_entries(
+            '\t.section\t".toc","aw"\n\t.align 3\n.LC1:\n\t.quad 0\n')
+        self.assertEqual(entries, 1)
+        lines = asm.split("\n")
+        label = lines.index(".LC1:")
+        self.assertEqual(lines[label - 2:label], ['\t.section\t".toc.e0","aw"', "\t.align 3"])
+
     def test_the_script_places_each_entry_and_each_piece(self):
         script = vb.linker_script(0x69888, {}, 0x88FF38, None, apart=[0x88FB20, 0x88B2D8],
                                   pieces=[0x10014758, 0x100067A8])

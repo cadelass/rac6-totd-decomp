@@ -56,13 +56,14 @@ The European ELF goes in `work/eu/EBOOT.elf` (git-ignored), or is given with
 `--eu` or `RAC6_EU_ELF`.
 
 ```sh
-python3 tools/verify_bodies.py --cell <the compiler's root> --eu
+python3 tools/verify_bodies.py --cell <the compiler's root> \
+    --cell-402 <the second compiler's root> --eu
 ```
 
 The run compiles each source with `RAC6_EU` defined and links it at the
 addresses the table gives.  A file with an address the table does not place
 is listed as `not placed` and is not run, which does not fail the run.  On
-2026-12-22, all 10,844 claims match.
+2026-12-24, all 12,217 claims match.
 
 The table was built from bodies that match, so a run matching them again
 shows that the published files reproduce the result, and no more.  The
@@ -73,8 +74,15 @@ To rebuild the two files:
 
 ```sh
 python3 tools/eu_placements.py catalogue work/eu/EBOOT.elf
-python3 tools/eu_placements.py table --cell <the compiler's root>
+python3 tools/eu_placements.py table --cell <the compiler's root> \
+    --cell-402 <the second compiler's root>
 ```
+
+The `table` command keeps a file only when all its functions match at the
+addresses its search proposes, within a limit of tries.  The addresses that
+`unit_276D28.c` uses were read from the European code at the relocated
+fields of its compiled object and then proven by the body gate, so compare a
+rebuilt table with the published one before replacing it.
 
 ## What differs
 
@@ -84,6 +92,38 @@ the source is the disc's.
 | File | Disc | European | Difference |
 |---|---|---|---|
 | `sub_3B5BD0.c` | `0x003B5BD0` | `0x003B59A0` | the byte it tests is at offset `0x52E6`, not `0x5386` |
+| `unit_276D28.c` | `0x0028E678` | `0x0028E648` | the fields `sub_28E678` writes are 0xA0 bytes nearer the start of their structure |
+| `unit_276D28.c` | `0x0028E850` | `0x0028E820` | the fields `sub_28E850` writes are 0xA0 bytes nearer the start of their structure |
+| `unit_276D28.c` | `0x0028E920` | `0x0028E8F0` | the fields `sub_28E920` writes are 0xA0 bytes nearer the start of their structure |
+| `unit_276D28.c` | `0x0028EA00` | `0x0028E9D0` | the fields `sub_28EA00` writes are 0xA0 bytes nearer the start of their structure |
+| `unit_276D28.c` | `0x0028EAE0` | `0x0028EAB0` | the fields `sub_28EAE0` writes are 0xA0 bytes nearer the start of their structure |
 
-With the define left out, this file's object code is the same as before the
+With the define left out, each of these files' object code is the same as before the
 variant was added.
+
+### A field offset that moved
+
+In the six bodies above, the European code has the disc's instructions and
+differs in the displacement of a field: it is 0xA0 bytes smaller.  The source
+keeps the disc's offset in sight and subtracts the distance:
+
+```c
+#ifdef RAC6_EU
+#define EU_SHIFT 0xA0
+#else
+#define EU_SHIFT 0
+#endif
+
+/* in a structure */
+char pad_0[0x51DC - EU_SHIFT];
+
+/* through a pointer */
+*(const unsigned char *)(p0 + (0x5386 - EU_SHIFT))
+```
+
+A European body that differs from the disc's only in a displacement needs
+this shift to match.  It is not a rule of the European build: the other
+claims match without it, and the distance is not to be assumed.  Read it from
+the European bytes and prove it with the body gate.  A file with two distances
+needs a name for each.  A call or a global that moved is another matter, which
+`config/disc-to-eu.tsv` handles without a change to the source.

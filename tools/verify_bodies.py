@@ -571,7 +571,11 @@ def split_entries(asm: str) -> tuple[str, int, int]:
         elif line.strip() in (".text", ".data"):
             current, previous = line.strip(), current
         elif LOCAL_LABEL.match(line) and current.startswith(".toc"):
+            # an eight-byte entry's alignment goes with it, into its section
+            align = out.pop() if out and out[-1].strip() == ".align 3" else None
             out.append('\t.section\t".toc.e%d","aw"' % entries)
+            if align:
+                out.append(align)
             current, previous = ".toc.e%d" % entries, current
             entries += 1
         elif LOCAL_LABEL.match(line) and current.startswith(".rodata"):
@@ -707,7 +711,7 @@ def build_apart(claim: "Claim", script, source: str, out_dir: str,
     with open(os.path.join(out_dir, "candidate-apart.s"), "w", encoding="utf-8",
               newline="\n") as handle:
         handle.write(asm)
-    probe = [slots[0] + 8 * k for k in range(count)]
+    probe = [(slots[0] & ~7) + 8 * k for k in range(count)]
     if probe[-1] - claim.toc["disc"] >= TOC_REACH:
         return None, "TOC: the entries do not fit after the first slot to read them"
     # the pieces past the reach of the base, where no entry is

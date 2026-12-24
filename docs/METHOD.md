@@ -36,6 +36,9 @@ Each function goes through the same steps:
    qualified toolchain and linked at the measured address; the **link
    step** is applied (the SDK's TOC-adjusting call rule, see
    [ABI.md](ABI.md)); then the bytes are compared with the retail bytes.
+   **On the European build**, a body whose only difference is the offset of a
+   field needs a shift to match: see
+   [EUROPE.md](EUROPE.md#a-field-offset-that-moved).
 5. **Park or promote.** A body that does not match is parked in
    `nonmatching/` with its first difference and a reopening condition. A
    body that matches is promoted by the root, which re-measures it.
