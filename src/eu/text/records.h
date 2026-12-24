@@ -20,7 +20,7 @@ typedef struct {
     Handle handle;
     char pad50[20];
     unsigned key;
-    char pad68[280];
+    unsigned flags; char pad6C[92]; void *object; char padCC[180];
 } Node;
 typedef struct { Node *nodes; char pad[12]; unsigned limit; } Pool;
 typedef struct { int group, current; } Cursor;

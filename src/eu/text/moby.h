@@ -28,7 +28,7 @@ struct Moby {
 };
 
 extern "C" void sub_14250(Moby *);
-extern "C" void sub_13F70(Matrix *, const Matrix *, const Moby *);
+extern "C" void sub_13F70(Matrix *, const Matrix *, const void *);
 
 static inline bool part_used(const Table *table, unsigned int index)
 {

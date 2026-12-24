@@ -3,7 +3,7 @@
  * Symbol   : `sub_C4678`
  * Address  : 0x000C4678
  * Extent   : 0x000C4678 .. 0x000C4C6C (1524 bytes, 381 instructions)
- * Callee   : `_ZN12QueryContextC2Ebbb`, at 0x00011690 (disc)
+ * Callee   : `_ZN12QueryContextC2Eiii`, at 0x00011690 (disc)
  * Callee   : `sub_13040`, at 0x00013040 (disc)
  * Callee   : `_ZN12QueryContextD2Ev`, at 0x00011960 (disc)
  * TOC      : 0x0088FF38 (disc)

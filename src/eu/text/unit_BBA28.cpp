@@ -1,8 +1,5 @@
 /*
  * Target   : EU (BCES00052)
- * Symbol   : `_ZN3ObjC2Ev`
- * Address  : 0x000BBA28
- * Extent   : 0x000BBA28 .. 0x000BBAB8 (144 bytes, 36 instructions)
  * Symbol   : `_ZN3ObjC1Ev`
  * Address  : 0x000BBAB8
  * Extent   : 0x000BBAB8 .. 0x000BBB48 (144 bytes, 36 instructions)

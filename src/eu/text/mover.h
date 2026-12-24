@@ -33,7 +33,7 @@ struct Mover {
     Vec pos;
     Vec last;
     Vec speed;
-    char pad_70[4];
+    float weight;
     int sound;
     char pad_78[0xC];
     int path;

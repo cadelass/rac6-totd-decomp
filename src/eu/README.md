@@ -1,6 +1,6 @@
 # European build sources (`BCES00052`)
 
-**236 byte-exact functions** (**67,312 bytes of verified extents**, 206 source files and 19 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
+**272 byte-exact functions** (**79,412 bytes of verified extents**, 242 source files and 25 local headers) verified against the European retail disc **`BCES00052` v01.00** only.
 
 Per [docs/EUROPE.md](../../docs/EUROPE.md), these bodies earn no C credit toward the USA retail disc target (`BCUS98127`) and stay separate from `src/text/` until each function is paired and verified on `BCUS98127`.
 
@@ -21,7 +21,7 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 
 ## Review caveats before US promotion
 
-* Single-file sources that call same-unit routines use `__attribute__((visibility("hidden")))` (and `pure` for read-only lookup helpers, or `long long` return type on `sub_1A210` in `sub_1A2A0.c`) as provisional stand-ins until caller and callee are placed in shared translation units.
+* Single-file sources that call same-unit routines use `__attribute__((visibility("hidden")))` (and `pure` for read-only lookup helpers) as provisional stand-ins until caller and callee are placed in shared translation units.
 * `config_collectors.c` and `sub_B9A68.c` refer to the retail source path (`lua_config_methods_file` at `0x10019668`) and name-pool offset (`g_100062E0 + 0x308`) as external globals rather than embedding a drive-letter path literal.
 * `sub_14628.c` uses `__builtin_expect` as a stand-in for an unconfirmed branch-prediction hint on the flag test.
 * Provisional structural hypotheses to confirm before US promotion: the `Owner` base class in `sub_BFE40.cpp`, the `bool ready` guard local in `sub_BF200.cpp`, `sub_B9C20` co-located with the static-initialization routines in `unit_B9B90.cpp`, and the shared local headers (`actor.h`, `parts.h`, `records.h`, `state.h`).
@@ -37,7 +37,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x00014458` | `0x00014458 .. 0x00014494` | 60 | `sub_14458` | [sub_14458.c](text/sub_14458.c) |
 | `0x00014628` | `0x00014628 .. 0x000146C8` | 160 | `sub_14628` | [sub_14628.c](text/sub_14628.c) |
 | `0x00014768` | `0x00014768 .. 0x00014790` | 40 | `sub_14768` | [sub_14768.c](text/sub_14768.c) |
-| `0x00014798` | `0x00014798 .. 0x00014868` | 208 | `sub_14798` | [sub_14798.c](text/sub_14798.c) |
 | `0x00014898` | `0x00014898 .. 0x000148DC` | 68 | `sub_14898` | [sub_14898.c](text/sub_14898.c) |
 | `0x00014900` | `0x00014900 .. 0x000149A0` | 160 | `sub_14900` | [sub_14900.c](text/sub_14900.c) |
 | `0x00014A48` | `0x00014A48 .. 0x00014BF0` | 424 | `sub_14A48` | [sub_14A48.c](text/sub_14A48.c) |
@@ -52,7 +51,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x00015B08` | `0x00015B08 .. 0x00015D18` | 528 | `sub_15B08` | [sub_15B08.cpp](text/sub_15B08.cpp) |
 | `0x00015EE8` | `0x00015EE8 .. 0x00015EF4` | 12 | `sub_15EE8` | [sub_15EE8.c](text/sub_15EE8.c) |
 | `0x00015EF8` | `0x00015EF8 .. 0x00015F28` | 48 | `sub_15EF8` | [sub_15EF8.c](text/sub_15EF8.c) |
-| `0x00015F28` | `0x00015F28 .. 0x00015F64` | 60 | `sub_15F28` | [sub_15F28.c](text/sub_15F28.c) |
 | `0x00015F68` | `0x00015F68 .. 0x00016020` | 184 | `sub_15F68` | [sub_15F68.c](text/sub_15F68.c) |
 | `0x00016128` | `0x00016128 .. 0x00016184` | 92 | `sub_16128` | [sub_16128.c](text/sub_16128.c) |
 | `0x00016580` | `0x00016580 .. 0x00016634` | 180 | `sub_16580` | [sub_16580.c](text/sub_16580.c) |
@@ -70,20 +68,15 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x00018528` | `0x00018528 .. 0x00018664` | 316 | `sub_18528` | [sub_18528.c](text/sub_18528.c) |
 | `0x00018748` | `0x00018748 .. 0x00018848` | 256 | `sub_18748` | [unit_18748.c](text/unit_18748.c) |
 | `0x00018848` | `0x00018848 .. 0x000189A0` | 344 | `sub_18848` | [unit_18748.c](text/unit_18748.c) |
-| `0x000189E8` | `0x000189E8 .. 0x00018AB8` | 208 | `sub_189E8` | [sub_189E8.c](text/sub_189E8.c) |
-| `0x00018AB8` | `0x00018AB8 .. 0x00018B04` | 76 | `sub_18AB8` | [sub_18AB8.c](text/sub_18AB8.c) |
 | `0x00018BC0` | `0x00018BC0 .. 0x00018D38` | 376 | `sub_18BC0` | [sub_18BC0.c](text/sub_18BC0.c) |
 | `0x00018D38` | `0x00018D38 .. 0x00018E68` | 304 | `sub_18D38` | [sub_18D38.c](text/sub_18D38.c) |
 | `0x00018EB0` | `0x00018EB0 .. 0x00018F68` | 184 | `sub_18EB0` | [sub_18EB0.c](text/sub_18EB0.c) |
 | `0x00019068` | `0x00019068 .. 0x00019208` | 416 | `sub_19068` | [sub_19068.c](text/sub_19068.c) |
-| `0x00019230` | `0x00019230 .. 0x0001928C` | 92 | `sub_19230` | [sub_19230.c](text/sub_19230.c) |
 | `0x00019290` | `0x00019290 .. 0x00019330` | 160 | `sub_19290` | [sub_19290.c](text/sub_19290.c) |
 | `0x00019EA8` | `0x00019EA8 .. 0x00019FA8` | 256 | `sub_19EA8` | [sub_19EA8.c](text/sub_19EA8.c) |
 | `0x00019FA8` | `0x00019FA8 .. 0x0001A0C0` | 280 | `sub_19FA8` | [sub_19FA8.c](text/sub_19FA8.c) |
-| `0x0001A2A0` | `0x0001A2A0 .. 0x0001A350` | 176 | `sub_1A2A0` | [sub_1A2A0.c](text/sub_1A2A0.c) |
 | `0x0001A350` | `0x0001A350 .. 0x0001A400` | 176 | `sub_1A350` | [sub_1A350.c](text/sub_1A350.c) |
 | `0x0001A548` | `0x0001A548 .. 0x0001A680` | 312 | `sub_1A548` | [sub_1A548.c](text/sub_1A548.c) |
-| `0x0001AB28` | `0x0001AB28 .. 0x0001ACF0` | 456 | `sub_1AB28` | [sub_1AB28.c](text/sub_1AB28.c) |
 | `0x0001B3F8` | `0x0001B3F8 .. 0x0001B550` | 344 | `sub_1B3F8` | [sub_1B3F8.c](text/sub_1B3F8.c) |
 | `0x0001B6E8` | `0x0001B6E8 .. 0x0001B764` | 124 | `sub_1B6E8` | [sub_1B6E8.c](text/sub_1B6E8.c) |
 | `0x0001BAC8` | `0x0001BAC8 .. 0x0001C0B0` | 1512 | `sub_1BAC8` | [sub_1BAC8.c](text/sub_1BAC8.c) |
@@ -98,16 +91,13 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x0001E050` | `0x0001E050 .. 0x0001E0B8` | 104 | `sub_1E050` | [sub_1E050.c](text/sub_1E050.c) |
 | `0x0001E0B8` | `0x0001E0B8 .. 0x0001E258` | 416 | `sub_1E0B8` | [sub_1E0B8.cpp](text/sub_1E0B8.cpp) |
 | `0x0001E258` | `0x0001E258 .. 0x0001E3C0` | 360 | `sub_1E258` | [sub_1E258.c](text/sub_1E258.c) |
-| `0x0001EB38` | `0x0001EB38 .. 0x0001EC28` | 240 | `sub_1EB38` | [sub_1EB38.c](text/sub_1EB38.c) |
 | `0x0001ED20` | `0x0001ED20 .. 0x0001EED8` | 440 | `sub_1ED20` | [sub_1ED20.c](text/sub_1ED20.c) |
 | `0x0001EED8` | `0x0001EED8 .. 0x0001EF7C` | 164 | `sub_1EED8` | [sub_1EED8.c](text/sub_1EED8.c) |
 | `0x0001EF80` | `0x0001EF80 .. 0x0001F208` | 648 | `sub_1EF80` | [sub_1EF80.c](text/sub_1EF80.c) |
 | `0x0001F208` | `0x0001F208 .. 0x0001F20C` | 4 | `sub_1F208` | [sub_1F208.c](text/sub_1F208.c) |
 | `0x0001F210` | `0x0001F210 .. 0x0001F2B0` | 160 | `sub_1F210` | [sub_1F210.c](text/sub_1F210.c) |
 | `0x0001F390` | `0x0001F390 .. 0x0001F5D8` | 584 | `sub_1F390` | [sub_1F390.c](text/sub_1F390.c) |
-| `0x0001F600` | `0x0001F600 .. 0x0001F690` | 144 | `sub_1F600` | [sub_1F600.c](text/sub_1F600.c) |
 | `0x0001F9D8` | `0x0001F9D8 .. 0x0001FB18` | 320 | `sub_1F9D8` | [sub_1F9D8.c](text/sub_1F9D8.c) |
-| `0x0001FB18` | `0x0001FB18 .. 0x0001FB94` | 124 | `sub_1FB18` | [sub_1FB18.c](text/sub_1FB18.c) |
 | `0x0001FDF8` | `0x0001FDF8 .. 0x0001FE38` | 64 | `sub_1FDF8` | [sub_1FDF8.c](text/sub_1FDF8.c) |
 | `0x0001FE38` | `0x0001FE38 .. 0x00020228` | 1008 | `sub_1FE38` | [sub_1FE38.c](text/sub_1FE38.c) |
 | `0x000B5AD8` | `0x000B5AD8 .. 0x000B5B38` | 96 | `tolua_collect_WeaponConfig` | [config_collectors.c](text/config_collectors.c) |
@@ -161,11 +151,9 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000BACE0` | `0x000BACE0 .. 0x000BAD8C` | 172 | `sub_BACE0` | [sub_BACE0.c](text/sub_BACE0.c) |
 | `0x000BAD90` | `0x000BAD90 .. 0x000BAE14` | 132 | `sub_BAD90` | [sub_BAD90.c](text/sub_BAD90.c) |
 | `0x000BAE18` | `0x000BAE18 .. 0x000BAEA8` | 144 | `sub_BAE18` | [sub_BAE18.c](text/sub_BAE18.c) |
-| `0x000BBA28` | `0x000BBA28 .. 0x000BBAB8` | 144 | `_ZN3ObjC2Ev` | [unit_BBA28.cpp](text/unit_BBA28.cpp) |
 | `0x000BBAB8` | `0x000BBAB8 .. 0x000BBB48` | 144 | `_ZN3ObjC1Ev` | [unit_BBA28.cpp](text/unit_BBA28.cpp) |
 | `0x000BBB48` | `0x000BBB48 .. 0x000BBD10` | 456 | `sub_BBB48` | [sub_BBB48.c](text/sub_BBB48.c) |
 | `0x000BBD10` | `0x000BBD10 .. 0x000BBD80` | 112 | `sub_BBD10` | [sub_BBD10.c](text/sub_BBD10.c) |
-| `0x000BDFD0` | `0x000BDFD0 .. 0x000BE06C` | 156 | `sub_BDFD0` | [sub_BDFD0.c](text/sub_BDFD0.c) |
 | `0x000BE268` | `0x000BE268 .. 0x000BE3E8` | 384 | `sub_BE268` | [sub_BE268.c](text/sub_BE268.c) |
 | `0x000BE3E8` | `0x000BE3E8 .. 0x000BE470` | 136 | `sub_BE3E8` | [sub_BE3E8.c](text/sub_BE3E8.c) |
 | `0x000BE470` | `0x000BE470 .. 0x000BE484` | 20 | `sub_BE470` | [sub_BE470.c](text/sub_BE470.c) |
@@ -191,6 +179,7 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000C1310` | `0x000C1310 .. 0x000C14B0` | 416 | `sub_C1310` | [sub_C1310.cpp](text/sub_C1310.cpp) |
 | `0x000C28D0` | `0x000C28D0 .. 0x000C2A28` | 344 | `sub_C28D0` | [sub_C28D0.c](text/sub_C28D0.c) |
 | `0x000C2D30` | `0x000C2D30 .. 0x000C2ED8` | 424 | `sub_C2D30` | [sub_C2D30.c](text/sub_C2D30.c) |
+| `0x000C2EF0` | `0x000C2EF0 .. 0x000C3548` | 1624 | `sub_C2EF0` | [sub_C2EF0.cpp](text/sub_C2EF0.cpp) |
 | `0x000C4558` | `0x000C4558 .. 0x000C45A0` | 72 | `sub_C4558` | [unit_C4558.c](text/unit_C4558.c) |
 | `0x000C45C0` | `0x000C45C0 .. 0x000C45E4` | 36 | `sub_C45C0` | [unit_C4558.c](text/unit_C4558.c) |
 | `0x000C4678` | `0x000C4678 .. 0x000C4C6C` | 1524 | `sub_C4678` | [sub_C4678.cpp](text/sub_C4678.cpp) |
@@ -198,8 +187,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000C4F08` | `0x000C4F08 .. 0x000C5468` | 1376 | `sub_C4F08` | [sub_C4F08.cpp](text/sub_C4F08.cpp) |
 | `0x000C5468` | `0x000C5468 .. 0x000C5990` | 1320 | `sub_C5468` | [sub_C5468.cpp](text/sub_C5468.cpp) |
 | `0x000C6848` | `0x000C6848 .. 0x000C6C70` | 1064 | `sub_C6848` | [sub_C6848.cpp](text/sub_C6848.cpp) |
-| `0x000C6D58` | `0x000C6D58 .. 0x000C6DAC` | 84 | `sub_C6D58` | [sub_C6D58.c](text/sub_C6D58.c) |
-| `0x000C6DB0` | `0x000C6DB0 .. 0x000C6E08` | 88 | `sub_C6DB0` | [sub_C6DB0.c](text/sub_C6DB0.c) |
 | `0x000C6E08` | `0x000C6E08 .. 0x000C6ED0` | 200 | `sub_C6E08` | [sub_C6E08.c](text/sub_C6E08.c) |
 | `0x000C6F20` | `0x000C6F20 .. 0x000C71E0` | 704 | `sub_C6F20` | [sub_C6F20.cpp](text/sub_C6F20.cpp) |
 | `0x000C71E0` | `0x000C71E0 .. 0x000C73F4` | 532 | `sub_C71E0` | [sub_C71E0.cpp](text/sub_C71E0.cpp) |
@@ -228,7 +215,6 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000CA3A8` | `0x000CA3A8 .. 0x000CA550` | 424 | `sub_CA3A8` | [sub_CA3A8.cpp](text/sub_CA3A8.cpp) |
 | `0x000CA550` | `0x000CA550 .. 0x000CA6B0` | 352 | `sub_CA550` | [sub_CA550.cpp](text/sub_CA550.cpp) |
 | `0x000CAB80` | `0x000CAB80 .. 0x000CAC10` | 144 | `sub_CAB80` | [sub_CAB80.cpp](text/sub_CAB80.cpp) |
-| `0x000CACE8` | `0x000CACE8 .. 0x000CAD3C` | 84 | `sub_CACE8` | [sub_CACE8.cpp](text/sub_CACE8.cpp) |
 | `0x000CAD40` | `0x000CAD40 .. 0x000CADE8` | 168 | `sub_CAD40` | [sub_CAD40.cpp](text/sub_CAD40.cpp) |
 | `0x000CADE8` | `0x000CADE8 .. 0x000CAE88` | 160 | `sub_CADE8` | [sub_CADE8.cpp](text/sub_CADE8.cpp) |
 | `0x000CAE88` | `0x000CAE88 .. 0x000CAFD0` | 328 | `sub_CAE88` | [sub_CAE88.cpp](text/sub_CAE88.cpp) |
@@ -252,12 +238,9 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000CC490` | `0x000CC490 .. 0x000CC4C8` | 56 | `sub_CC490` | [sub_CC490.c](text/sub_CC490.c) |
 | `0x000CC4C8` | `0x000CC4C8 .. 0x000CC5C8` | 256 | `sub_CC4C8` | [sub_CC4C8.c](text/sub_CC4C8.c) |
 | `0x000CC5C8` | `0x000CC5C8 .. 0x000CC600` | 56 | `sub_CC5C8` | [sub_CC5C8.c](text/sub_CC5C8.c) |
-| `0x000CC600` | `0x000CC600 .. 0x000CC668` | 104 | `sub_CC600` | [sub_CC600.c](text/sub_CC600.c) |
 | `0x000CC668` | `0x000CC668 .. 0x000CC708` | 160 | `sub_CC668` | [sub_CC668.c](text/sub_CC668.c) |
 | `0x000CC708` | `0x000CC708 .. 0x000CC7F0` | 232 | `sub_CC708` | [sub_CC708.cpp](text/sub_CC708.cpp) |
 | `0x000CC960` | `0x000CC960 .. 0x000CC9DC` | 124 | `sub_CC960` | [sub_CC960.c](text/sub_CC960.c) |
-| `0x000CCDE0` | `0x000CCDE0 .. 0x000CCF08` | 296 | `sub_CCDE0` | [sub_CCDE0.c](text/sub_CCDE0.c) |
-| `0x000CE5B8` | `0x000CE5B8 .. 0x000CE650` | 152 | `sub_CE5B8` | [sub_CE5B8.c](text/sub_CE5B8.c) |
 | `0x000CEF20` | `0x000CEF20 .. 0x000CF158` | 568 | `sub_CEF20` | [sub_CEF20.cpp](text/sub_CEF20.cpp) |
 | `0x000CF188` | `0x000CF188 .. 0x000CF1AC` | 36 | `sub_CF188` | [sub_CF188.c](text/sub_CF188.c) |
 | `0x000CF438` | `0x000CF438 .. 0x000CF558` | 288 | `sub_CF438` | [sub_CF438.c](text/sub_CF438.c) |
@@ -268,3 +251,56 @@ python3 tools/verify_bodies.py --cell work/compiler/cell \
 | `0x000CFD10` | `0x000CFD10 .. 0x000CFE30` | 288 | `sub_CFD10` | [sub_CFD10.c](text/sub_CFD10.c) |
 | `0x000CFE30` | `0x000CFE30 .. 0x000CFE8C` | 92 | `sub_CFE30` | [sub_CFE30.c](text/sub_CFE30.c) |
 | `0x000CFE90` | `0x000CFE90 .. 0x000D0058` | 456 | `sub_CFE90` | [sub_CFE90.c](text/sub_CFE90.c) |
+| `0x000D0058` | `0x000D0058 .. 0x000D022C` | 468 | `sub_D0058` | [sub_D0058.c](text/sub_D0058.c) |
+| `0x000D0230` | `0x000D0230 .. 0x000D0400` | 464 | `sub_D0230` | [sub_D0230.c](text/sub_D0230.c) |
+| `0x000D0400` | `0x000D0400 .. 0x000D047C` | 124 | `sub_D0400` | [sub_D0400.c](text/sub_D0400.c) |
+| `0x000D09F8` | `0x000D09F8 .. 0x000D0AB0` | 184 | `sub_D09F8` | [sub_D09F8.c](text/sub_D09F8.c) |
+| `0x000D0E38` | `0x000D0E38 .. 0x000D0F50` | 280 | `sub_D0E38` | [sub_D0E38.c](text/sub_D0E38.c) |
+| `0x000D10F0` | `0x000D10F0 .. 0x000D1198` | 168 | `sub_D10F0` | [sub_D10F0.c](text/sub_D10F0.c) |
+| `0x000D11F0` | `0x000D11F0 .. 0x000D1388` | 408 | `sub_D11F0` | [sub_D11F0.c](text/sub_D11F0.c) |
+| `0x000D15A8` | `0x000D15A8 .. 0x000D16BC` | 276 | `sub_D15A8` | [sub_D15A8.c](text/sub_D15A8.c) |
+| `0x000D1A28` | `0x000D1A28 .. 0x000D1A2C` | 4 | `sub_D1A28` | [sub_D1A28.c](text/sub_D1A28.c) |
+| `0x000D1A30` | `0x000D1A30 .. 0x000D1A44` | 20 | `sub_D1A30` | [sub_D1A30.c](text/sub_D1A30.c) |
+| `0x000D1BB0` | `0x000D1BB0 .. 0x000D1C10` | 96 | `sub_D1BB0` | [sub_D1BB0.c](text/sub_D1BB0.c) |
+| `0x000D1C10` | `0x000D1C10 .. 0x000D1D50` | 320 | `sub_D1C10` | [sub_D1C10.c](text/sub_D1C10.c) |
+| `0x000D2080` | `0x000D2080 .. 0x000D2140` | 192 | `sub_D2080` | [sub_D2080.cpp](text/sub_D2080.cpp) |
+| `0x000D2AC0` | `0x000D2AC0 .. 0x000D2C0C` | 332 | `sub_D2AC0` | [sub_D2AC0.c](text/sub_D2AC0.c) |
+| `0x000D2C10` | `0x000D2C10 .. 0x000D2CCC` | 188 | `sub_D2C10` | [sub_D2C10.c](text/sub_D2C10.c) |
+| `0x000D3490` | `0x000D3490 .. 0x000D3534` | 164 | `sub_D3490` | [sub_D3490.c](text/sub_D3490.c) |
+| `0x000D3CB0` | `0x000D3CB0 .. 0x000D3D8C` | 220 | `sub_D3CB0` | [sub_D3CB0.c](text/sub_D3CB0.c) |
+| `0x000D3D90` | `0x000D3D90 .. 0x000D3DE8` | 88 | `sub_D3D90` | [sub_D3D90.c](text/sub_D3D90.c) |
+| `0x000D3EB8` | `0x000D3EB8 .. 0x000D3F44` | 140 | `sub_D3EB8` | [sub_D3EB8.c](text/sub_D3EB8.c) |
+| `0x000D3F48` | `0x000D3F48 .. 0x000D4010` | 200 | `sub_D3F48` | [sub_D3F48.c](text/sub_D3F48.c) |
+| `0x000D48A0` | `0x000D48A0 .. 0x000D4A0C` | 364 | `sub_D48A0` | [sub_D48A0.cpp](text/sub_D48A0.cpp) |
+| `0x000D4A68` | `0x000D4A68 .. 0x000D4BD4` | 364 | `sub_D4A68` | [sub_D4A68.cpp](text/sub_D4A68.cpp) |
+| `0x000D4C78` | `0x000D4C78 .. 0x000D4DE4` | 364 | `sub_D4C78` | [sub_D4C78.cpp](text/sub_D4C78.cpp) |
+| `0x000D4E40` | `0x000D4E40 .. 0x000D4FAC` | 364 | `sub_D4E40` | [sub_D4E40.cpp](text/sub_D4E40.cpp) |
+| `0x000D51A0` | `0x000D51A0 .. 0x000D51A4` | 4 | `sub_D51A0` | [sub_D51A0.c](text/sub_D51A0.c) |
+| `0x000D51A8` | `0x000D51A8 .. 0x000D5314` | 364 | `sub_D51A8` | [sub_D51A8.cpp](text/sub_D51A8.cpp) |
+| `0x000D5370` | `0x000D5370 .. 0x000D542C` | 188 | `sub_D5370` | [sub_D5370.c](text/sub_D5370.c) |
+| `0x000D5518` | `0x000D5518 .. 0x000D5684` | 364 | `sub_D5518` | [sub_D5518.cpp](text/sub_D5518.cpp) |
+| `0x000D5720` | `0x000D5720 .. 0x000D588C` | 364 | `sub_D5720` | [sub_D5720.cpp](text/sub_D5720.cpp) |
+| `0x000D5CC8` | `0x000D5CC8 .. 0x000D5E6C` | 420 | `sub_D5CC8` | [sub_D5CC8.cpp](text/sub_D5CC8.cpp) |
+| `0x000D6238` | `0x000D6238 .. 0x000D63B0` | 376 | `sub_D6238` | [sub_D6238.cpp](text/sub_D6238.cpp) |
+| `0x000D69D8` | `0x000D69D8 .. 0x000D6A58` | 128 | `sub_D69D8` | [sub_D69D8.cpp](text/sub_D69D8.cpp) |
+| `0x000D6A58` | `0x000D6A58 .. 0x000D6B38` | 224 | `sub_D6A58` | [sub_D6A58.cpp](text/sub_D6A58.cpp) |
+| `0x000D6E80` | `0x000D6E80 .. 0x000D6F44` | 196 | `sub_D6E80` | [sub_D6E80.cpp](text/sub_D6E80.cpp) |
+| `0x000D7108` | `0x000D7108 .. 0x000D7348` | 576 | `sub_D7108` | [sub_D7108.cpp](text/sub_D7108.cpp) |
+| `0x000D7E40` | `0x000D7E40 .. 0x000D7EF8` | 184 | `sub_D7E40` | [sub_D7E40.cpp](text/sub_D7E40.cpp) |
+| `0x000D9168` | `0x000D9168 .. 0x000D9174` | 12 | `_ZN12class_8448E8D1Ev` | [class_8448E8.cpp](text/class_8448E8.cpp) |
+| `0x000D9178` | `0x000D9178 .. 0x000D91AC` | 52 | `_ZN12class_8448E8D0Ev` | [class_8448E8.cpp](text/class_8448E8.cpp) |
+| `0x000D9370` | `0x000D9370 .. 0x000D93F0` | 128 | `sub_D9370` | [sub_D9370.cpp](text/sub_D9370.cpp) |
+| `0x000D93F0` | `0x000D93F0 .. 0x000D95A0` | 432 | `sub_D93F0` | [sub_D93F0.c](text/sub_D93F0.c) |
+| `0x000D9AF0` | `0x000D9AF0 .. 0x000D9E48` | 856 | `sub_D9AF0` | [sub_D9AF0.c](text/sub_D9AF0.c) |
+| `0x000DA6B8` | `0x000DA6B8 .. 0x000DA7D0` | 280 | `sub_DA6B8` | [sub_DA6B8.c](text/sub_DA6B8.c) |
+| `0x000DA7D0` | `0x000DA7D0 .. 0x000DA8E8` | 280 | `sub_DA7D0` | [sub_DA7D0.c](text/sub_DA7D0.c) |
+| `0x000DA8E8` | `0x000DA8E8 .. 0x000DA988` | 160 | `sub_DA8E8` | [sub_DA8E8.c](text/sub_DA8E8.c) |
+| `0x000DC878` | `0x000DC878 .. 0x000DC89C` | 36 | `sub_DC878` | [sub_DC878.c](text/sub_DC878.c) |
+| `0x000DCD28` | `0x000DCD28 .. 0x000DD088` | 864 | `sub_DCD28` | [sub_DCD28.c](text/sub_DCD28.c) |
+| `0x000DE6B8` | `0x000DE6B8 .. 0x000DE830` | 376 | `sub_DE6B8` | [sub_DE6B8.c](text/sub_DE6B8.c) |
+| `0x000DE8E8` | `0x000DE8E8 .. 0x000DE978` | 144 | `sub_DE8E8` | [sub_DE8E8.c](text/sub_DE8E8.c) |
+| `0x000DF7F0` | `0x000DF7F0 .. 0x000DF824` | 52 | `sub_DF7F0` | [sub_DF7F0.c](text/sub_DF7F0.c) |
+| `0x000DF828` | `0x000DF828 .. 0x000DF998` | 368 | `sub_DF828` | [sub_DF828.c](text/sub_DF828.c) |
+| `0x000DF998` | `0x000DF998 .. 0x000DF9C0` | 40 | `sub_DF998` | [sub_DF998.c](text/sub_DF998.c) |
+| `0x000DFB20` | `0x000DFB20 .. 0x000DFB44` | 36 | `sub_DFB20` | [sub_DFB20.c](text/sub_DFB20.c) |
+| `0x000DFCF0` | `0x000DFCF0 .. 0x000DFD38` | 72 | `sub_DFCF0` | [sub_DFCF0.c](text/sub_DFCF0.c) |

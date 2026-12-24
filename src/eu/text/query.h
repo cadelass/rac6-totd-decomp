@@ -32,7 +32,7 @@ struct QueryEntry {
 };
 
 struct QueryContext {
-    QueryContext(bool, bool, bool);
+    QueryContext(int, int, int);
     ~QueryContext();
     char pad0[16];
     QueryEntry *entry;
@@ -41,7 +41,7 @@ struct QueryContext {
 };
 
 struct EntryQuery : QueryContext {
-    EntryQuery() : QueryContext(true, false, false) {}
+    EntryQuery() : QueryContext(1, 0, 0) {}
     inline void set(QueryEntry *e, int f) { entry = e; flags = f; }
 };
 

@@ -27,7 +27,7 @@ struct Node {
     Handle handle;
     char pad_50[0x14];
     unsigned key;
-    char pad_68[0x118];
+    unsigned flags; char pad_6c[0x114];
 };
 struct Actor { char pad_0[0x14]; Node *body; };
 
