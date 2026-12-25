@@ -9,6 +9,12 @@
 typedef struct { Word kind, variant; } ClipInfo;
 extern const ClipInfo *sub_13670(Clip *);
 
+/* The count of the clips of a unit, through its model.  The routines
+ * that include this header are reproduced with this one form. */
+static inline Model *unit_model(Unit *u) { return u->entry->model; }
+static inline Word model_count(Model *m) { return m->count; }
+static inline Word clip_count(Unit *u) { return model_count(unit_model(u)); }
+
 static inline Word random_below(Word n)
 {
     g_106755B0 = (g_106755B0 * 214013u + 2531011u) >> 1;
@@ -20,7 +26,7 @@ static inline Word random_below(Word n)
 static inline Word find_clip(Unit *u, Word kind, Word variant)
 {
     Word first = -1, count = 0, i;
-    for (i = 0; i < u->entry->model->count; ++i) {
+    for (i = 0; i < clip_count(u); ++i) {
         const ClipInfo *info = sub_13670(&u->entry->model->clips[i]);
         if (info->kind == kind && info->variant == variant) {
             ++count;
@@ -30,7 +36,7 @@ static inline Word find_clip(Unit *u, Word kind, Word variant)
     }
     if (count > 1) {
         Word choice = random_below(count);
-        for (i = 0; i < u->entry->model->count; ++i) {
+        for (i = 0; i < clip_count(u); ++i) {
             const ClipInfo *info = sub_13670(&u->entry->model->clips[i]);
             if (info->kind == kind && info->variant == variant) {
                 if (choice-- == 0) {

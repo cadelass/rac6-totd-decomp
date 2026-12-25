@@ -1,6 +1,6 @@
 # European build, FPU-assisted bodies (`BCES00052`)
 
-**33 byte-exact functions** (**20,472 bytes**, 33 source files and 5 headers) that reach the retail bytes of `BCES00052` v01.00 only with inline assembly.
+**45 byte-exact functions** (**29,084 bytes**, 45 source files and 5 headers) that reach the retail bytes of `BCES00052` v01.00 only with inline assembly.
 
 These are **not pure C evidence** (AGENTS.md rule 8). They earn no C credit and are not part of the counts of [the European C sources](../README.md).
 
@@ -52,3 +52,15 @@ Shared headers are the ones of [`../text`](../text). Names, types and helper bou
 | `0x000DA988` | `0x000DA988 .. 0x000DADB0` | 1064 | `sub_DA988` | [sub_DA988.cpp](sub_DA988.cpp) |
 | `0x000DCB10` | `0x000DCB10 .. 0x000DCD28` | 536 | `sub_DCB10` | [sub_DCB10.c](sub_DCB10.c) |
 | `0x000DF6D0` | `0x000DF6D0 .. 0x000DF7A8` | 216 | `sub_DF6D0` | [sub_DF6D0.c](sub_DF6D0.c) |
+| `0x000EA788` | `0x000EA788 .. 0x000EAA18` | 656 | `sub_EA788` | [sub_EA788.c](sub_EA788.c) |
+| `0x000EBFD0` | `0x000EBFD0 .. 0x000EC1B8` | 488 | `sub_EBFD0` | [sub_EBFD0.c](sub_EBFD0.c) |
+| `0x000EDFA8` | `0x000EDFA8 .. 0x000EE150` | 424 | `sub_EDFA8` | [sub_EDFA8.c](sub_EDFA8.c) |
+| `0x000EE150` | `0x000EE150 .. 0x000EE3C8` | 632 | `sub_EE150` | [sub_EE150.c](sub_EE150.c) |
+| `0x000EE8F0` | `0x000EE8F0 .. 0x000EEBB8` | 712 | `sub_EE8F0` | [sub_EE8F0.c](sub_EE8F0.c) |
+| `0x000EEEB0` | `0x000EEEB0 .. 0x000EF2B8` | 1032 | `sub_EEEB0` | [sub_EEEB0.c](sub_EEEB0.c) |
+| `0x000F19D8` | `0x000F19D8 .. 0x000F1BD0` | 504 | `sub_F19D8` | [sub_F19D8.c](sub_F19D8.c) |
+| `0x000F3070` | `0x000F3070 .. 0x000F3308` | 664 | `sub_F3070` | [sub_F3070.c](sub_F3070.c) |
+| `0x000F7588` | `0x000F7588 .. 0x000F7A58` | 1232 | `sub_F7588` | [sub_F7588.cpp](sub_F7588.cpp) |
+| `0x000FB4E8` | `0x000FB4E8 .. 0x000FB6B4` | 460 | `sub_FB4E8` | [sub_FB4E8.c](sub_FB4E8.c) |
+| `0x000FC3B0` | `0x000FC3B0 .. 0x000FC540` | 400 | `sub_FC3B0` | [sub_FC3B0.c](sub_FC3B0.c) |
+| `0x000FEBC8` | `0x000FEBC8 .. 0x000FF148` | 1408 | `sub_FEBC8` | [sub_FEBC8.cpp](sub_FEBC8.cpp) |
