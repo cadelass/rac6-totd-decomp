@@ -1,6 +1,6 @@
 # European build, FPU-assisted bodies (`BCES00052`)
 
-**45 byte-exact functions** (**29,084 bytes**, 45 source files and 5 headers) that reach the retail bytes of `BCES00052` v01.00 only with inline assembly.
+**56 byte-exact functions** (**34,220 bytes**, 56 source files and 5 headers) that reach the retail bytes of `BCES00052` v01.00 only with inline assembly.
 
 These are **not pure C evidence** (AGENTS.md rule 8). They earn no C credit and are not part of the counts of [the European C sources](../README.md).
 
@@ -19,6 +19,17 @@ Shared headers are the ones of [`../text`](../text). Names, types and helper bou
 
 | Address | Extent | Bytes | Symbol / Name | File |
 |---|---|---:|---|---|
+| `0x0001CD18` | `0x0001CD18 .. 0x0001D240` | 1320 | `sub_1CD18` | [sub_1CD18.c](sub_1CD18.c) |
+| `0x0001DB48` | `0x0001DB48 .. 0x0001DBC8` | 128 | `sub_1DB48` | [sub_1DB48.c](sub_1DB48.c) |
+| `0x0001E440` | `0x0001E440 .. 0x0001E938` | 1272 | `sub_1E440` | [sub_1E440.cpp](sub_1E440.cpp) |
+| `0x0001E938` | `0x0001E938 .. 0x0001EA88` | 336 | `sub_1E938` | [sub_1E938.c](sub_1E938.c) |
+| `0x00024E90` | `0x00024E90 .. 0x00024ED8` | 72 | `sub_24E90` | [sub_24E90.c](sub_24E90.c) |
+| `0x00026730` | `0x00026730 .. 0x000267D0` | 160 | `sub_26730` | [sub_26730.c](sub_26730.c) |
+| `0x00027678` | `0x00027678 .. 0x000276A0` | 40 | `sub_27678` | [sub_27678.c](sub_27678.c) |
+| `0x000276A0` | `0x000276A0 .. 0x000276E8` | 72 | `sub_276A0` | [sub_276A0.c](sub_276A0.c) |
+| `0x000276E8` | `0x000276E8 .. 0x00027730` | 72 | `sub_276E8` | [sub_276E8.c](sub_276E8.c) |
+| `0x00041D38` | `0x00041D38 .. 0x00042098` | 864 | `sub_41D38` | [sub_41D38.cpp](sub_41D38.cpp) |
+| `0x0004EBC8` | `0x0004EBC8 .. 0x0004EEE8` | 800 | `sub_4EBC8` | [sub_4EBC8.c](sub_4EBC8.c) |
 | `0x000C09B8` | `0x000C09B8 .. 0x000C0CC0` | 776 | `sub_C09B8` | [sub_C09B8.cpp](sub_C09B8.cpp) |
 | `0x000C2A28` | `0x000C2A28 .. 0x000C2D2C` | 772 | `sub_C2A28` | [sub_C2A28.cpp](sub_C2A28.cpp) |
 | `0x000C37D0` | `0x000C37D0 .. 0x000C3A08` | 568 | `sub_C37D0` | [sub_C37D0.c](sub_C37D0.c) |

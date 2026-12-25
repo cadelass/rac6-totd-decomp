@@ -1,0 +1,108 @@
+/*
+ * Target   : EU (BCES00052)
+ * Address  : 0x0004E8C0 (disc)
+ * Extent   : 0x0004E8C0 .. 0x0004EBC8 (776 bytes, 194 instructions)
+ * Callee   : `sub_13C40`, at 0x00013C40 (disc)
+ * Callee   : `sub_10A40`, at 0x00010A40 (disc)
+ * Callee   : `sub_10500`, at 0x00010500 (disc)
+ * Callee   : `sub_13850`, at 0x00013850 (disc)
+ * Callee   : `sub_10340`, at 0x00010340 (disc)
+ * Callee   : `sub_12F00`, at 0x00012F00 (disc)
+ * Callee   : `sub_10DB0`, at 0x00010DB0 (disc)
+ * Global   : `g_1064FC80`, at 0x1064FC80 (disc)
+ * Global   : `g_10731D00`, at 0x10731D00 (disc)
+ * Global   : `g_106755B0`, at 0x106755B0 (disc)
+ * Global   : `g_106EE894`, at 0x106EE894 (disc)
+ * TOC      : 0x0088FF38 (disc)
+ * Slots    : 0x0088A144, 0x0088A154, 0x0088A164, 0x0088A168,
+ *            0x0088A174, 0x0088A18C, 0x0088A190, 0x0088A194,
+ *            0x0088A1A0, 0x0088A1A8, 0x0088A1AC, 0x0088A1B0 (disc)
+ * Flags    : -O2 -falign-functions=4 -frename-registers -fno-strict-aliasing
+ */
+
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) Vec;
+
+struct Unit {
+    char pad_0[0x680];
+    Vec f_680;
+    Vec f_690;
+};
+
+struct Entry {
+    char pad_0[0x40];
+    struct Unit *unit;
+    char pad_44[0x20];
+    unsigned int id;
+    char pad_68[0x118];
+};
+
+struct EntryPool {
+    struct Entry *entries;
+    char pad_4[12];
+    unsigned int last;
+};
+
+struct GlobalState {
+    char pad_0[0xA0];
+    float f_a0;
+};
+
+extern struct EntryPool g_1064FC80;
+extern struct GlobalState g_10731D00;
+extern unsigned int g_106755B0;
+extern int g_106EE894;
+
+extern void sub_13C40(void);
+extern void sub_10A40(int);
+extern void sub_10500(unsigned int);
+extern void *sub_13850(void *, int);
+extern void sub_10340(void *);
+extern void sub_12F00(const Vec *, const Vec *, float, float, int);
+extern void sub_10DB0(const Vec *, float, float, float);
+
+static inline float rand_unit(float scale)
+{
+    unsigned int v = g_106755B0 * 214013u + 2531011u;
+    g_106755B0 = v >> 1;
+    return scale * ((float)(v >> 8) * 5.9604644775390625e-8f);
+}
+
+static inline struct Entry *lookup(unsigned int id)
+{
+    unsigned int index = id & 0xFFFF;
+    if (index <= g_1064FC80.last) {
+        struct Entry *e = &g_1064FC80.entries[index];
+        unsigned int v = e->id;
+        int diff = (int)((v - id) | (id - v)) >> 31;
+        return (struct Entry *)((unsigned int)e & ~diff);
+    }
+    return 0;
+}
+
+void sub_4E8C0(unsigned int id)
+{
+    struct Entry *e = lookup(id);
+    if (!e || !e->unit)
+        return;
+    struct Unit *u = e->unit;
+    sub_13C40();
+    sub_10A40(9);
+    float scale = g_10731D00.f_a0;
+    Vec a = u->f_680;
+    Vec b = u->f_690;
+    float s = rand_unit(scale) * 0.2f + 0.09f;
+    sub_10500(0x4000FFFFu);
+    sub_10340(sub_13850(&g_106EE894, 51));
+    sub_12F00(&a, &b, s, s, 0);
+    sub_10500(0x8080FFFFu);
+    float s2 = rand_unit(scale) * 0.04f + 0.05f;
+    sub_12F00(&a, &b, s2, s2, 0);
+    sub_10500(0x4000FFFFu);
+    sub_10340(sub_13850(&g_106EE894, 9));
+    float s3 = s * 2.0f;
+    sub_10DB0(&a, 0.0f, s3, s3);
+    sub_10340(sub_13850(&g_106EE894, 41));
+    float s4 = (rand_unit(scale) * 0.2f + 0.09f) * 4.0f;
+    float a4 = rand_unit(scale) * 3.1415927410125732f;
+    sub_10DB0(&a, a4, s4, s4);
+}
